@@ -1,0 +1,138 @@
+name: Judge evaluation
+
+on:
+  pull_request:
+    paths:
+      - 'harness.py'
+      - 'kt3.py'
+      - 'run_luna.py'
+      - 'judging/**'
+      - 'prompts/**'
+      - 'tests/**'
+      - 'runs/**'
+      - 'design_doc_template-4.md'
+      - 'eval.jsonl'
+      - 'rules/**'
+      - 'requirements.txt'
+      - '.github/workflows/judge.yml'
+  workflow_dispatch:
+    inputs:
+      resume_prefix:
+        description: S3 prefix from the previous CI summary
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+
+  eval:
+    needs: checks
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      AWS_DEFAULT_REGION: ${{ vars.AWS_REGION }}
+      HARNESS_S3_PREFIX: ${{ vars.HARNESS_S3_PREFIX }}
+      HARNESS_BASELINE_S3: ${{ vars.HARNESS_BASELINE_S3 }}
+      HARNESS_REFERENCE_S3: ${{ vars.HARNESS_REFERENCE_S3 }}
+      HARNESS_S3_ENDPOINT_URL: ${{ vars.HARNESS_S3_ENDPOINT_URL }}
+      HARNESS_RESUME_PREFIX: ${{ inputs.resume_prefix }}
+      HARNESS_MODEL: luna
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Run diagnostics and evaluation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+        shell: bash
+        run: |
+          : "${HARNESS_S3_PREFIX:?Set HARNESS_S3_PREFIX}"
+          : "${OPENAI_API_KEY:?Set OPENAI_API_KEY}"
+          prefix="${HARNESS_S3_PREFIX%/}/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          resume=()
+          if [[ -n "$HARNESS_RESUME_PREFIX" ]]; then
+            prefix="${HARNESS_RESUME_PREFIX%/}"
+            if [[ "$prefix" != "${HARNESS_S3_PREFIX%/}/"* || "$prefix" == *$'\n'* || "$prefix" == *$'\r'* ]]; then
+              printf '%s\n' 'The resume prefix must be inside HARNESS_S3_PREFIX.' >&2
+              exit 2
+            fi
+            resume+=(--resume-if-exists)
+          fi
+          printf 'RUN_S3_PREFIX=%s\n' "$prefix" >> "$GITHUB_ENV"
+          python -m harness run --judge rubric --model "$HARNESS_MODEL" --diagnostics \
+            --out runs/diagnostics --s3 "$prefix-diagnostics" "${resume[@]}"
+          args=(--diagnostics-run runs/diagnostics)
+          aws_args=()
+          if [[ -n "$HARNESS_S3_ENDPOINT_URL" ]]; then
+            aws_args+=(--endpoint-url "$HARNESS_S3_ENDPOINT_URL")
+          fi
+          baseline="$HARNESS_BASELINE_S3"
+          reference="$HARNESS_REFERENCE_S3"
+          if [[ -n "$baseline" ]]; then
+            mkdir -p runs/baseline-reference
+            for file in manifest.json outcome.json results.jsonl; do
+              aws "${aws_args[@]}" s3 cp "${baseline%/}/$file" "runs/baseline-reference/$file"
+            done
+            args+=(--baseline-run runs/baseline-reference)
+          else
+            python -m harness run --judge baseline --model "$HARNESS_MODEL" --out runs/baseline \
+              --s3 "$prefix-baseline" "${resume[@]}"
+            args+=(--baseline-run runs/baseline)
+          fi
+          if [[ -n "$reference" ]]; then
+            mkdir -p runs/accepted-reference
+            for file in manifest.json outcome.json results.jsonl; do
+              aws "${aws_args[@]}" s3 cp "${reference%/}/$file" "runs/accepted-reference/$file"
+            done
+            args+=(--reference-run runs/accepted-reference)
+          fi
+          python -m harness run --judge rubric --model "$HARNESS_MODEL" --out runs/luna \
+            --s3 "$prefix-luna" "${args[@]}" "${resume[@]}"
+      - name: Publish run status
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+          from pathlib import Path
+          prefix = os.environ.get("RUN_S3_PREFIX")
+          if prefix:
+              print(f"S3 prefix `{prefix}`")
+          for name in ("baseline", "diagnostics", "luna"):
+              path = Path("runs") / name / "outcome.json"
+              if path.exists():
+                  status = json.loads(path.read_text())
+                  print(f"- `{status['run_id']}` • `completion={status['completion']}` "
+                        f"• `quality={status['quality']}` • `{prefix}-{name}/report.md`")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: judge-reports
+          path: |
+            runs/*/manifest.json
+            runs/*/outcome.json
+            runs/*/report.md
+            runs/*/results.jsonl
+            runs/*/review_queue.json

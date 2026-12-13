@@ -1,0 +1,53 @@
+1. Перестановка A/B и ручное ревью
+2. Арбитраж по результатам двух оценок
+3. Конфликт первичных критических флагов
+4. Повтор второго шага после HTTP 429
+5. Лимит девяти попыток
+6. Дедлайн и позднее возобновление
+7. Потеря ответа и восстановление из S3
+test_luna_full_batch_and_offline_review (tests.test_harness.HarnessTest.test_luna_full_batch_and_offline_review) ... ok
+test_diagnostics_and_arbitration (tests.test_harness.HarnessTest.test_diagnostics_and_arbitration) ... ok
+test_primary_conflict_stops_before_arbitration (tests.test_harness.HarnessTest.test_primary_conflict_stops_before_arbitration) ... ok
+test_swapped_stage_retries_after_rate_limit (tests.test_harness.HarnessTest.test_swapped_stage_retries_after_rate_limit) ... ok
+test_rubric_stops_at_nine_attempts (tests.test_harness.HarnessTest.test_rubric_stops_at_nine_attempts) ... ok
+test_control_and_shared_repair_slot (tests.test_harness.HarnessTest.test_control_and_shared_repair_slot) ... ok
+test_batch_deadline_covers_final_output (tests.test_harness.HarnessTest.test_batch_deadline_covers_final_output) ... ok
+test_expired_resume_does_not_send_requests (tests.test_harness.HarnessTest.test_expired_resume_does_not_send_requests) ... ok
+test_retry_after_releases_slot_and_resume_uses_unknown_attempt (tests.test_harness.HarnessTest.test_retry_after_releases_slot_and_resume_uses_unknown_attempt) ... ok
+test_output_limit_repair_survives_resume (tests.test_harness.HarnessTest.test_output_limit_repair_survives_resume) ... ok
+test_openai_luna_800 (tests.test_archive.ArchiveTest.test_openai_luna_800) ... 
+kt3-openai-luna-800, baseline
+- Строгая Accuracy — 69/135 (51.11%).
+- κ Коэна — 0.310478 на 135 парах.
+- Покрытие — 135/135 (100.00%).
+
+kt3-openai-luna-800, rubric
+- Строгая Accuracy — 84/135 (62.22%).
+- κ Коэна — 0.635762 на 110 парах.
+- Покрытие — 110/135 (81.48%).
+
+luna-calibrated-05, baseline
+- Строгая Accuracy — 72/135 (53.33%).
+- κ Коэна — 0.336376 на 135 парах.
+- Покрытие — 135/135 (100.00%).
+
+luna-calibrated-05, rubric
+- Строгая Accuracy — 82/135 (60.74%).
+- κ Коэна — 0.546927 на 116 парах.
+- Покрытие — 116/135 (85.93%).
+
+luna-retry-03, baseline
+- Строгая Accuracy — 75/135 (55.56%).
+- κ Коэна — 0.368470 на 135 парах.
+- Покрытие — 135/135 (100.00%).
+
+luna-retry-03, rubric
+- Строгая Accuracy — 83/135 (61.48%).
+- κ Коэна — 0.589141 на 113 парах.
+- Покрытие — 113/135 (83.70%).
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.413s
+
+OK
