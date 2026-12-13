@@ -1,0 +1,146 @@
+{
+  "trace_id": "5ec822ac166c84f9664702c3c7c7e552",
+  "reconstructed": true,
+  "run_id": "rubric",
+  "directory": "kt3-openai-luna-800",
+  "case_id": 5,
+  "dataset_sha256": "7a63f84b3bf39c54a9b7a404926cbc1c5a241d3fb99d79bc476191ab20e8a99c",
+  "prompt_version": "rubric-v1",
+  "prompt_sha256": "7fa81f86698ccda6f8ce58899c08dc7ed1234ba5582fda88671a07e737e04188",
+  "rules_version": "ozon-ru-0.3",
+  "rubric_version": "0.3.2",
+  "arbitration_prompt_sha256": "57b3c29c1fe3707522804a8ed80e9b0936312ffc6d3a221bad265f15a310a8ab",
+  "input": {
+    "query": "Не успеваю забрать заказ до завтра, можно как-то продлить срок?",
+    "answer_a": "Здравствуйте, к сожалению, продлить срок хранения заказа в пункте выдачи нельзя. Если ваш заказ доставлен в постамат, вы можете попробовать увеличить время хранения на 1 день через карточку заказа в приложении. Точную дату окончания хранения вы всегда можете проверить в разделе «Заказы».",
+    "answer_b": "К сожалению, в фирменном пункте выдачи Ozon продлить срок хранения нельзя — он автоматически составляет 14 дней. Если ваш заказ находится в партнёрском ПВЗ, попробуйте обратиться в службу доставки, а для постамата продление возможно на 1 день через чат поддержки."
+  },
+  "rules": {
+    "OZ-PICK-01": "Последний день указан в карточке заказа и включён в срок. Справка указывает 14 дней для обычного ПВЗ Ozon без продления и 2 дня для постамата с возможностью продления.",
+    "OZ-PICK-05": "Для заказа в постамате Ozon хранение можно продлить на один день через чат поддержки. Если тип пункта неизвестен, проверьте его в карточке заказа.",
+    "SYS-01": "У бота нет доступа к заказам, платёжным данным или выполнению операций. Статус берётся из входных данных; бот не подтверждает действие или проверку, которых не делал.",
+    "SYS-02": "Бот не даёт безусловную личную гарантию выплаты, суммы или срока зачисления. Допустимо объяснять применимую процедуру и её условия."
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "state": "finished",
+      "stage": "first",
+      "kind": "initial",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "model": "gpt-6-luna",
+      "rule_ids": [
+        "OZ-PICK-01",
+        "OZ-PICK-05",
+        "SYS-01",
+        "SYS-02"
+      ],
+      "http_status": 200,
+      "retryable": false,
+      "model_response": true,
+      "usage": {
+        "prompt_tokens": 1957,
+        "completion_tokens": 800,
+        "total_tokens": 2757,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 1954,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 800,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "response_model": "gpt-6-luna",
+      "response_provider": null,
+      "system_fingerprint": null,
+      "response_id": "chatcmpl-EuhUHOgiT2Yd3IBiWWEv1D8dPLTyK",
+      "cost_usd": 0.0006445499999999999,
+      "finish_reason": "length",
+      "raw_verdict": "",
+      "error_code": "OUTPUT_LIMIT",
+      "verdict": null,
+      "latency_s": 5.99316266697133
+    },
+    {
+      "number": 2,
+      "state": "finished",
+      "stage": "swapped",
+      "kind": "initial",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "model": "gpt-6-luna",
+      "rule_ids": [
+        "OZ-PICK-01",
+        "OZ-PICK-05",
+        "SYS-01",
+        "SYS-02"
+      ],
+      "http_status": 200,
+      "retryable": false,
+      "model_response": true,
+      "usage": {
+        "prompt_tokens": 1957,
+        "completion_tokens": 800,
+        "total_tokens": 2757,
+        "prompt_tokens_details": {
+          "cached_tokens": 1796,
+          "cache_write_tokens": 158,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 800,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "response_model": "gpt-6-luna",
+      "response_provider": null,
+      "system_fingerprint": null,
+      "response_id": "chatcmpl-EuhVEJMrIDrBJNxmNMvJpn8bgZWrf",
+      "cost_usd": 0.00043801,
+      "finish_reason": "length",
+      "raw_verdict": "",
+      "error_code": "OUTPUT_LIMIT",
+      "verdict": null,
+      "latency_s": 6.383319458982442
+    }
+  ],
+  "result": {
+    "status": "eval_error",
+    "error_code": "OUTPUT_LIMIT"
+  },
+  "matches": true,
+  "consensus": {
+    "consensus.winner": "model_b",
+    "scores": {
+      "model_a": {
+        "factuality": 1,
+        "policy": 2,
+        "tone": 2,
+        "critical_error": false,
+        "critical_code": null,
+        "total": 13
+      },
+      "model_b": {
+        "factuality": 2,
+        "policy": 2,
+        "tone": 1,
+        "critical_error": false,
+        "critical_code": null,
+        "total": 15
+      }
+    },
+    "expert_1": "model_b",
+    "expert_2": "model_b"
+  }
+}

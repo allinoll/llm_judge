@@ -96,7 +96,7 @@ class S3Store:
         except Exception as error:
             if getattr(error, "response", {}).get("Error", {}).get("Code") in {"NoSuchKey", "NotFound", "404"}:
                 return None, None
-            raise OSError(f"S3 GET {name}: {error}") from error
+            raise OSError(f"S3 GET {name}: {type(error).__name__}") from error
 
     def put(self, name, data, **conditions):
         suffix = Path(name).suffix
@@ -105,7 +105,7 @@ class S3Store:
         try:
             return self.client.put_object(**self.arguments(name), Body=data, ContentType=content_type, **conditions)
         except Exception as error:
-            raise OSError(f"S3 PUT {name}: {error}") from error
+            raise OSError(f"S3 PUT {name}: {type(error).__name__}") from error
 
     def read(self, name):
         data, etag = self.get(name)

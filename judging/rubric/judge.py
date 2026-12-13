@@ -103,7 +103,7 @@ class RubricJudge:
         return {
             **self.api.options(),
             self.api.output_field: self.api.output_token_limit,
-            "stream": False,
+            "stream": self.api.streaming,
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {"name": "ozon_verdict", "strict": True, "schema": RUBRIC_SCHEMA},

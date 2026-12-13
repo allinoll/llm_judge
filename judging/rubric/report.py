@@ -179,6 +179,9 @@ def rubric_metrics(rows, manifest, winner, valid_format, skipped):
         if reference or label == "baseline":
             checks[f"regression.{label}"] = (winner[0], reference["accuracy"] - .05, "min") if reference else (
                 None, 0, "min")
+    if manifest.get("split") == "holdout":
+        lines.append("- Диагностические №151–152 не входят в holdout.")
+        return lines, checks
     diagnostic = manifest.get("diagnostic_reference")
     lines.append(f"- Диагностика — {diagnostic['quality'] if diagnostic else 'pending'}.")
     checks["diagnostics"] = (int(diagnostic["quality"] == "pass") if diagnostic else None, 1, "min")
@@ -240,6 +243,16 @@ def review_queue(rows, manifest):
             justifications.extend({"id": case_id, "stage": stage} for stage in verdicts)
     return {"run_id": manifest["run_id"], "config_sha256": manifest["config_sha256"],
             "answers": answers, "justifications": justifications}
+
+
+def review_template(queue):
+    """Leave every judgement unset until an expert has assessed it."""
+    return {
+        "queue_sha256": digest(queue),
+        "answers": [{**item, "grounded": None, "invented_source": None, "comment": ""}
+                    for item in queue["answers"]],
+        "justifications": [{**item, "neutral": None, "emoji": None} for item in queue["justifications"]],
+    }
 
 
 def manual_review(review, queue):

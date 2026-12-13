@@ -26,9 +26,13 @@ from judging.storage import json_bytes, read_checkpoints
 
 
 def read_results(store, manifest):
-    rows, attempts = [], []
     checkpoints = read_checkpoints(store, (case_id for case_id in manifest["case_ids"]
                                            if str(case_id) in manifest["gold"]))
+    return rows_from_checkpoints(manifest, checkpoints)
+
+
+def rows_from_checkpoints(manifest, checkpoints):
+    rows, attempts = [], []
     for case_id in manifest["case_ids"]:
         skip = str(case_id) not in manifest["gold"]
         checkpoint = checkpoints.get(case_id, {})
@@ -52,6 +56,12 @@ def read_reference(directory, manifest, label):
     if (reference.get("model") != manifest["model"]
             or reference.get("endpoint") != manifest["endpoint"]):
         raise ValueError(f"{label}: нужен ориентир на той же модели и API ({manifest['model']})")
+    for key in ("stream", "stream_options", "max_completion_tokens", "reasoning_effort"):
+        default = False if key == "stream" else None
+        if reference["model_options"].get(key, default) != manifest["model_options"].get(key, default):
+            raise ValueError(f"{label}: отличается параметр {key}")
+    if reference.get("input_token_limit") != manifest["input_token_limit"]:
+        raise ValueError(f"{label}: отличается лимит входа")
     if reference.get("dataset_sha256") != manifest["dataset_sha256"]:
         raise ValueError(f"{label}: хеш датасета не совпадает с текущим прогоном")
     for case_id, gold in manifest["gold"].items():
@@ -113,7 +123,7 @@ def render_report(rows, attempts, manifest, elapsed, completion, review):
     rates = manifest["pricing_usd_per_million"]
     domain = [row for row in rows if row["status"] != "skipped"]
     skipped = len(rows) - len(domain)
-    latencies = sorted(attempt["latency_s"] for attempt in attempts if "latency_s" in attempt)
+    latencies = sorted(attempt.get("http_latency_s", attempt["latency_s"]) for attempt in attempts if "latency_s" in attempt)
     currency = "$"
     costs = [attempt["cost_usd"] for attempt in attempts if "cost_usd" in attempt]
     unknown = len(attempts) - len(costs)
@@ -175,7 +185,10 @@ def render_report(rows, attempts, manifest, elapsed, completion, review):
         metrics, checks = rubric_metrics(domain, manifest, stats["consensus.winner"],
                                          ratio(valid, len(responses)), 1 if skipped else None)
         lines += metrics
-        if len(rows) != 150:
+        if manifest.get("split") == "holdout":
+            lines.append("- Отдельная выборка holdout. Не заменяет контрольный батч.")
+            checks["skipped"] = (int(len(rows) == 30 and skipped == 3), 1, "min")
+        elif len(rows) != 150:
             checks = {"control_batch": (None, 1, "min")}
         if len(rows) == 150 and skipped != 15:
             checks["skipped"] = (0, 1, "min")
