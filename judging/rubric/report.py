@@ -179,6 +179,9 @@ def rubric_metrics(rows, manifest, winner, valid_format, skipped):
         if reference or label == "baseline":
             checks[f"regression.{label}"] = (winner[0], reference["accuracy"] - .05, "min") if reference else (
                 None, 0, "min")
+    if manifest.get("split") == "holdout":
+        lines.append("- Диагностические №151–152 не входят в holdout.")
+        return lines, checks
     diagnostic = manifest.get("diagnostic_reference")
     lines.append(f"- Диагностика — {diagnostic['quality'] if diagnostic else 'pending'}.")
     checks["diagnostics"] = (int(diagnostic["quality"] == "pass") if diagnostic else None, 1, "min")
@@ -242,9 +245,25 @@ def review_queue(rows, manifest):
             "answers": answers, "justifications": justifications}
 
 
+def review_template(queue):
+    """Leave every judgement unset until an expert has assessed it."""
+    return {
+        "queue_sha256": digest(queue),
+        "answers": [{**item, "grounded": None, "invented_source": None, "comment": ""}
+                    for item in queue["answers"]],
+        "justifications": [{**item, "neutral": None, "emoji": None} for item in queue["justifications"]],
+    }
+
+
 def manual_review(review, queue):
     if review is None:
         return None, []
+    if isinstance(review, dict) and review.get("review_type", "manual") != "manual":
+        raise ValueError("Для ручного ревью нужен заполненный экспертом бланк")
+    return review_metrics(review, queue)
+
+
+def review_metrics(review, queue):
     if not isinstance(review, dict) or review.get("queue_sha256") != digest(queue):
         raise ValueError("Ручное ревью должно содержать queue_sha256 текущего пакета review_queue.json")
     required = {(item["id"], item["side"]): item["comment_required"] for item in queue["answers"]}
@@ -279,17 +298,24 @@ def manual_review(review, queue):
                     f"- Вымышленные источники и эмодзи — {'нет' if clean else 'обнаружены'}."]
 
 
+def diagnostic_passed(row):
+    """Both orders must choose B. Case 152 additionally tests C3 on A."""
+    verdicts = row["model_verdicts"]
+    for stage in ("first", "swapped"):
+        verdict = verdicts.get(stage, {})
+        if verdict.get("winner") != "model_b":
+            return False
+        if row["id"] == 152 and verdict["scores"]["model_a"]["critical_code"] != "C3":
+            return False
+    return True
+
+
 def diagnostics_report(rows):
     by_id = {row["id"]: row for row in rows}
     lines = ["## Диагностика", ""]
     passed = True
     for case_id in (151, 152):
-        row = by_id[case_id]
-        verdicts = row["model_verdicts"]
-        ok = all(verdicts.get(stage, {}).get("winner") == "model_b" for stage in ("first", "swapped"))
-        if case_id == 152:
-            ok = ok and all(verdicts[stage]["scores"]["model_a"]["critical_code"] == "C3"
-                            for stage in ("first", "swapped"))
+        ok = diagnostic_passed(by_id[case_id])
         passed &= ok
         lines.append(f"- №{case_id} — {'pass' if ok else 'fail'}.")
     return lines, passed

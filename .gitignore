@@ -16,3 +16,16 @@ __pycache__/
 !/runs/luna-calibrated-05/
 !/runs/luna-retry-03/
 /llm_judge.zip
+!/runs/reconstructed/
+!/runs/kt4/
+/runs/kt4/*
+!/runs/kt4/control-[123]/
+!/runs/kt4/bridge/
+/runs/kt4/*/*/attempts/
+/runs/kt4/*/*/spans.jsonl
+!/runs/new-holdout/
+/runs/new-holdout/*
+!/runs/new-holdout/control-[123]/
+!/runs/new-holdout/summary.txt
+/runs/new-holdout/*/*/attempts/
+/runs/new-holdout/*/*/spans.jsonl

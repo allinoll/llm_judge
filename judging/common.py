@@ -10,10 +10,34 @@ SIDES = ("model_a", "model_b")
 LABELS = (*SIDES, "tie")
 
 
+# The arbitration text used by manifests written before it was versioned separately.
+LEGACY_ARBITRATION_SHA256 = "57b3c29c1fe3707522804a8ed80e9b0936312ffc6d3a221bad265f15a310a8ab"
+
+
 def digest(value):
     if not isinstance(value, bytes):
         value = json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
     return hashlib.sha256(value).hexdigest()
+
+
+def config_digest(manifest):
+    """Version 1 hashes the configuration before attaching runtime and reference data."""
+    if manifest.get("version") != 1:
+        raise ValueError("Неизвестная версия манифеста")
+    excluded = {"config_sha256", "reference_winners", "sampling", "started_at", "started_at_utc"}
+    return digest({key: value for key, value in manifest.items() if key not in excluded})
+
+
+def verify_manifest(manifest, sampling):
+    for field, value in (
+        ("prompt_sha256", digest(manifest["system_prompt"].encode())),
+        ("gold_sha256", digest(manifest["gold"])),
+        ("config_sha256", config_digest(manifest)),
+    ):
+        if manifest.get(field) != value:
+            raise ValueError(f"Неверный хеш {field}")
+    if manifest.get("sampling") != sampling:
+        raise ValueError("Изменились параметры генерации")
 
 
 def candidate_input(case, order):

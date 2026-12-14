@@ -12,6 +12,8 @@ on:
       - 'runs/**'
       - 'design_doc_template-4.md'
       - 'eval.jsonl'
+      - 'holdout/**'
+      - 'review-control-1.automated.json'
       - 'rules/**'
       - 'requirements.txt'
       - '.github/workflows/judge.yml'

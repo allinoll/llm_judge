@@ -88,7 +88,8 @@ def fraction(numerator, denominator):
 
 def winner_report(rows, manifest):
     lines, stats = [], {}
-    for field in GOLD_FIELDS if manifest["mode"] == "baseline" else ("consensus.winner",):
+    legacy = manifest["mode"] == "baseline" and manifest.get("split") != "holdout"
+    for field in GOLD_FIELDS if legacy else ("consensus.winner",):
         pairs = [(manifest["gold"][str(row["id"])][field], row["winner"]) for row in rows]
         correct, covered, kappa, matrix = winner_metrics(pairs)
         stats[field] = (ratio(correct, len(pairs)), kappa, covered)

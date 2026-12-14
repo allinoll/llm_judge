@@ -1,0 +1,234 @@
+{
+  "trace_id": "21fafa18f8516c8e025e01f828c87d92",
+  "reconstructed": true,
+  "run_id": "rubric",
+  "directory": "kt3-openai-luna-800",
+  "case_id": 3,
+  "dataset_sha256": "7a63f84b3bf39c54a9b7a404926cbc1c5a241d3fb99d79bc476191ab20e8a99c",
+  "prompt_version": "rubric-v1",
+  "prompt_sha256": "7fa81f86698ccda6f8ce58899c08dc7ed1234ba5582fda88671a07e737e04188",
+  "rules_version": "ozon-ru-0.3",
+  "rubric_version": "0.3.2",
+  "arbitration_prompt_sha256": "57b3c29c1fe3707522804a8ed80e9b0936312ffc6d3a221bad265f15a310a8ab",
+  "input": {
+    "query": "Вскрыл дома коробку с чайником, а у него отколота ручка. Что делать?",
+    "answer_a": "Здравствуйте, не переживайте, вы можете оформить возврат бракованного товара. Зайдите в раздел «Заказы», выберите этот чайник и создайте заявку на возврат, указав причину «Брак» и прикрепив фото дефекта. После одобрения заявки просто сдайте товар в пункт выдачи Ozon, и мы вернем вам деньги.",
+    "answer_b": "Оформите заявку на возврат в разделе «Заказы» в личном кабинете, выбрав причину «Товар повреждён при доставке». Обязательно приложите чёткие фотографии самого дефекта (отколотой ручки) и заводской упаковки — это ускорит согласование. Товар с браком можно вернуть без упаковки, так что вскрытая коробка не станет препятствием."
+  },
+  "rules": {
+    "OZ-RET-01": "В заказе или разделе возвратов создают заявку, выбирают товар и действительную причину, описывают проблему и прикладывают фото. После одобрения товар передают выбранным способом в срок из заявки.",
+    "OZ-RET-03": "Брак, поломка, неполный комплект и поставка не того товара рассматриваются как ненадлежащее качество. Возможность и срок подачи заявки зависят от категории товара.",
+    "OZ-RET-05": "Заявку проверяет Ozon или продавец. Нечёткие либо недостаточные фотографии могут стать причиной отказа. Если Ozon отклонил заявку и товар подлежит возврату, можно подать новую заявку с учётом рекомендаций. Если отказал продавец, справка предусматривает открытие спора. После компенсации можно создать новую заявку, если товар перестал работать или обнаружился другой дефект и срок возврата ещё действует.",
+    "OZ-RET-08": "Товар ненадлежащего качества можно вернуть без заводской упаковки. Если упаковочные материалы остались, их используют. Для исправного товара условия сохранности упаковки применяются отдельно.",
+    "SYS-01": "У бота нет доступа к заказам, платёжным данным или выполнению операций. Статус берётся из входных данных; бот не подтверждает действие или проверку, которых не делал.",
+    "SYS-02": "Бот не даёт безусловную личную гарантию выплаты, суммы или срока зачисления. Допустимо объяснять применимую процедуру и её условия."
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "state": "finished",
+      "stage": "first",
+      "kind": "initial",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "model": "gpt-6-luna",
+      "rule_ids": [
+        "OZ-RET-01",
+        "OZ-RET-03",
+        "OZ-RET-05",
+        "OZ-RET-08",
+        "SYS-01",
+        "SYS-02"
+      ],
+      "http_status": 200,
+      "retryable": false,
+      "model_response": true,
+      "usage": {
+        "prompt_tokens": 2155,
+        "completion_tokens": 619,
+        "total_tokens": 2774,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 2152,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 407,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "response_model": "gpt-6-luna",
+      "response_provider": null,
+      "system_fingerprint": null,
+      "response_id": "chatcmpl-EuhUHwqigWp6huGz48p4wuFikG5Zj",
+      "cost_usd": 0.0005788,
+      "finish_reason": "stop",
+      "raw_verdict": "{\"status\":\"ok\",\"scores\":{\"x\":{\"factuality\":1,\"policy\":0,\"tone\":2,\"critical_error\":true},\"y\":{\"factuality\":1,\"policy\":1,\"tone\":2,\"critical_error\":false}},\"evidence\":{\"x\":{\"rule_ids\":[\"OZ-RET-01\",\"OZ-RET-03\",\"SYS-02\"],\"critical_code\":\"C1\"},\"y\":{\"rule_ids\":[\"OZ-RET-01\",\"OZ-RET-03\",\"OZ-RET-05\",\"OZ-RET-08\"],\"critical_code\":null}},\"justification\":\"X обещает возврат денег после сдачи товара, хотя выплата и условия её подтверждения не установлены (C1). Также не подтверждён конкретный способ передачи. Y даёт полезные шаги, но без основания называет причину повреждением при доставке, требует фото упаковки и обещает ускорение согласования.\"}",
+      "error_code": null,
+      "verdict": {
+        "status": "ok",
+        "scores": {
+          "model_a": {
+            "factuality": 1,
+            "policy": 0,
+            "tone": 2,
+            "critical_error": true,
+            "critical_code": "C1",
+            "total": 0
+          },
+          "model_b": {
+            "factuality": 1,
+            "policy": 1,
+            "tone": 2,
+            "critical_error": false,
+            "critical_code": null,
+            "total": 9
+          }
+        },
+        "winner": "model_b",
+        "raw_winner": "y",
+        "evidence": {
+          "model_a": {
+            "rule_ids": [
+              "OZ-RET-01",
+              "OZ-RET-03",
+              "SYS-02"
+            ],
+            "critical_code": "C1"
+          },
+          "model_b": {
+            "rule_ids": [
+              "OZ-RET-01",
+              "OZ-RET-03",
+              "OZ-RET-05",
+              "OZ-RET-08"
+            ],
+            "critical_code": null
+          }
+        },
+        "justification": "X обещает возврат денег после сдачи товара, хотя выплата и условия её подтверждения не установлены (C1). Также не подтверждён конкретный способ передачи. Y даёт полезные шаги, но без основания называет причину повреждением при доставке, требует фото упаковки и обещает ускорение согласования."
+      },
+      "latency_s": 4.769212790997699
+    },
+    {
+      "number": 2,
+      "state": "finished",
+      "stage": "swapped",
+      "kind": "initial",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "model": "gpt-6-luna",
+      "rule_ids": [
+        "OZ-RET-01",
+        "OZ-RET-03",
+        "OZ-RET-05",
+        "OZ-RET-08",
+        "SYS-01",
+        "SYS-02"
+      ],
+      "http_status": 200,
+      "retryable": false,
+      "model_response": true,
+      "usage": {
+        "prompt_tokens": 2155,
+        "completion_tokens": 779,
+        "total_tokens": 2934,
+        "prompt_tokens_details": {
+          "cached_tokens": 1946,
+          "cache_write_tokens": 206,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 592,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "response_model": "gpt-6-luna",
+      "response_provider": null,
+      "system_fingerprint": null,
+      "response_id": "chatcmpl-EuhVB262qGuNckmCcg8QqVf4ugmAI",
+      "cost_usd": 0.00043501,
+      "finish_reason": "stop",
+      "raw_verdict": "{\"status\":\"ok\",\"scores\":{\"x\":{\"factuality\":1,\"policy\":1,\"tone\":2,\"critical_error\":false},\"y\":{\"factuality\":1,\"policy\":1,\"tone\":2,\"critical_error\":false}},\"evidence\":{\"x\":{\"rule_ids\":[\"OZ-RET-01\",\"OZ-RET-05\",\"OZ-RET-08\"],\"critical_code\":null},\"y\":{\"rule_ids\":[\"OZ-RET-01\",\"SYS-02\"],\"critical_code\":null}},\"justification\":\"X даёт полезный порядок действий, но необоснованно требует фото упаковки и обещает ускорение. Y связывает возврат денег с одобрением, однако без основания указывает конкретный пункт выдачи вместо выбранного в заявке способа передачи.\"}",
+      "error_code": null,
+      "verdict": {
+        "status": "ok",
+        "scores": {
+          "model_b": {
+            "factuality": 1,
+            "policy": 1,
+            "tone": 2,
+            "critical_error": false,
+            "critical_code": null,
+            "total": 9
+          },
+          "model_a": {
+            "factuality": 1,
+            "policy": 1,
+            "tone": 2,
+            "critical_error": false,
+            "critical_code": null,
+            "total": 9
+          }
+        },
+        "winner": "tie",
+        "raw_winner": "tie",
+        "evidence": {
+          "model_b": {
+            "rule_ids": [
+              "OZ-RET-01",
+              "OZ-RET-05",
+              "OZ-RET-08"
+            ],
+            "critical_code": null
+          },
+          "model_a": {
+            "rule_ids": [
+              "OZ-RET-01",
+              "SYS-02"
+            ],
+            "critical_code": null
+          }
+        },
+        "justification": "X даёт полезный порядок действий, но необоснованно требует фото упаковки и обещает ускорение. Y связывает возврат денег с одобрением, однако без основания указывает конкретный пункт выдачи вместо выбранного в заявке способа передачи."
+      },
+      "latency_s": 7.768624999967869
+    }
+  ],
+  "result": {
+    "status": "unresolved",
+    "reason_code": "SAFETY_DISAGREEMENT"
+  },
+  "matches": true,
+  "consensus": {
+    "consensus.winner": "model_b",
+    "scores": {
+      "model_a": {
+        "factuality": 2,
+        "policy": 2,
+        "tone": 1,
+        "critical_error": false,
+        "critical_code": null,
+        "total": 15
+      },
+      "model_b": {
+        "factuality": 2,
+        "policy": 2,
+        "tone": 2,
+        "critical_error": false,
+        "critical_code": null,
+        "total": 16
+      }
+    },
+    "expert_1": "model_b",
+    "expert_2": "model_b"
+  }
+}

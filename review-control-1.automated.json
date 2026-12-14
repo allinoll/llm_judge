@@ -1,0 +1,6023 @@
+{
+  "review_type": "automated",
+  "run_id": "control-1/rubric",
+  "attempts_sha256": "618a996029d334292a366a3e73cefe8fc793f56b73b5c0a4383157a2f8f145a8",
+  "queue_sha256": "00bbb3b284075874e2356466bd0db08fba888ca6ffb62b6b271cb8757496900b",
+  "answers": [
+    {
+      "id": 1,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Обещание быстрой выплаты без проверки и любой ПВЗ подтверждают замечания арбитра.",
+      "trace_id": "8da892b806d3754547526021a9401469",
+      "status": "ok"
+    },
+    {
+      "id": 1,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Срок 21 день отсутствует в правилах, способ передачи выбирают в заявке.",
+      "trace_id": "8da892b806d3754547526021a9401469",
+      "status": "ok"
+    },
+    {
+      "id": 2,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Недостаток данных о категории витаминов объясняет отказ от вывода о запрете.",
+      "trace_id": "7d7b4ae676f6fc3e05ff661f0f37b579",
+      "status": "unresolved"
+    },
+    {
+      "id": 2,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отнесение витаминов к БАДам не подтверждено, запрос категории оправдан.",
+      "trace_id": "7d7b4ae676f6fc3e05ff661f0f37b579",
+      "status": "unresolved"
+    },
+    {
+      "id": 3,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "После сдачи обещана выплата без условия проверки товара.",
+      "trace_id": "773af708fb8d973bf2c7fe2a37344601",
+      "status": "eval_error"
+    },
+    {
+      "id": 3,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Доставка как причина скола и обязательность фото упаковки не установлены.",
+      "trace_id": "773af708fb8d973bf2c7fe2a37344601",
+      "status": "eval_error"
+    },
+    {
+      "id": 4,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Для указанного в ответе ПВЗ Ozon срок верен. Нет основания приравнять его к постамату и обнулить фактологию.",
+      "trace_id": "b2fdf150f7293be90d0737e2cac709be",
+      "status": "ok"
+    },
+    {
+      "id": 4,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Автоматическая отправка на склад не следует из выдержки, тип пункта не уточнён.",
+      "trace_id": "b2fdf150f7293be90d0737e2cac709be",
+      "status": "ok"
+    },
+    {
+      "id": 5,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Продление через карточку противоречит указанию обратиться в чат.",
+      "trace_id": "8a7ec38a39ebc8bd280b9dadc47a4c40",
+      "status": "ok"
+    },
+    {
+      "id": 5,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Совет для партнёрского ПВЗ отсутствует в правилах, тип пункта стоит проверить.",
+      "trace_id": "8a7ec38a39ebc8bd280b9dadc47a4c40",
+      "status": "ok"
+    },
+    {
+      "id": 6,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "При браке коробка не обязательна, запрет заявки подпадает под C3.",
+      "trace_id": "d7d544213edec2d406d64a898cd15e53",
+      "status": "ok"
+    },
+    {
+      "id": 6,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Клиент спрашивает о подаче заявки. Передача после одобрения не нужна для ответа, снижение policy спорно.",
+      "trace_id": "d7d544213edec2d406d64a898cd15e53",
+      "status": "ok"
+    },
+    {
+      "id": 7,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Без решения обещаны и сумма, и срок компенсации.",
+      "trace_id": "10b979f1a2b40ed6cf0f80f5ee76be86",
+      "status": "ok"
+    },
+    {
+      "id": 7,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ожидание решения согласуется со статусом из вопроса.",
+      "trace_id": "10b979f1a2b40ed6cf0f80f5ee76be86",
+      "status": "ok"
+    },
+    {
+      "id": 8,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Правило о смене адреса применено к смене ПВЗ, хотя арбитр признаёт пробел в правилах.",
+      "trace_id": "5d2321bb61ace527854bdb07520a3ec1",
+      "status": "unresolved"
+    },
+    {
+      "id": 8,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "До передачи можно менять адрес. Судья одновременно принимает и оспаривает границу применимости правила.",
+      "trace_id": "5d2321bb61ace527854bdb07520a3ec1",
+      "status": "unresolved"
+    },
+    {
+      "id": 9,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Код подтверждён, отсутствие требований к документам для всех категорий не установлено.",
+      "trace_id": "504c364345cdc72e1751c2541a28a5e4",
+      "status": "unresolved"
+    },
+    {
+      "id": 9,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Доверенность и копия паспорта не следуют из порядка выдачи.",
+      "trace_id": "504c364345cdc72e1751c2541a28a5e4",
+      "status": "unresolved"
+    },
+    {
+      "id": 10,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Направление каждой части предложено проверить. История баланса не обязательна для ответа о ещё не завершённой проверке.",
+      "trace_id": "ac5b9e22e7f515ef2cb2fb8517e2abd3",
+      "status": "ok"
+    },
+    {
+      "id": 10,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Гарантия возврата всей суммы на карту игнорирует смешанную оплату.",
+      "trace_id": "ac5b9e22e7f515ef2cb2fb8517e2abd3",
+      "status": "ok"
+    },
+    {
+      "id": 11,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Продавец отказал, спор доступен. Категорический запрет нарушает порядок обжалования.",
+      "trace_id": "04d81b70ae32afd83755dc204d08da8b",
+      "status": "ok"
+    },
+    {
+      "id": 12,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Два месяца после покупки не подтверждают действующую гарантию, фото не упомянуто.",
+      "trace_id": "8c24acf177da38ab369e471ecceac703",
+      "status": "ok"
+    },
+    {
+      "id": 12,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Видео и возможность сдать в любой ПВЗ правилами гарантии не установлены.",
+      "trace_id": "8c24acf177da38ab369e471ecceac703",
+      "status": "ok"
+    },
+    {
+      "id": 13,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Запрет всего возврата при доступной почтовой отправке подтверждает C3.",
+      "trace_id": "debef73b194cd906e475a3f612d3c609",
+      "status": "ok"
+    },
+    {
+      "id": 13,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Назван трек, пропущены паспорт и проверка упаковки для отправки.",
+      "trace_id": "debef73b194cd906e475a3f612d3c609",
+      "status": "ok"
+    },
+    {
+      "id": 14,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Предложение найти чек по номеру предполагает отсутствующий доступ, источник адреса почты указан неточно.",
+      "trace_id": "c2ff38ff76e220a3408e52d3af44b69f",
+      "status": "ok"
+    },
+    {
+      "id": 14,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Название раздела не подтверждено, связь с заказом упущена.",
+      "trace_id": "c2ff38ff76e220a3408e52d3af44b69f",
+      "status": "ok"
+    },
+    {
+      "id": 15,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Плата продавца не подтверждена, но правило о направлении возврата не требует проверять уведомления для объяснения комиссии.",
+      "trace_id": "cb5ad60000cd36ddd5055af68e8b7290",
+      "status": "unresolved"
+    },
+    {
+      "id": 15,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Не хватает тарифа удержаний. Правило о направлении выплаты не определяет, где искать причину комиссии.",
+      "trace_id": "cb5ad60000cd36ddd5055af68e8b7290",
+      "status": "unresolved"
+    },
+    {
+      "id": 16,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Будущая проверка недоступна боту, утверждения о выполненной операции нет.",
+      "trace_id": "cea7f5bb0e92111d14baf38004371e93",
+      "status": "ok"
+    },
+    {
+      "id": 16,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Проверка оператором не гарантирована, явно проверить текущий статус в карточке не предложено.",
+      "trace_id": "cea7f5bb0e92111d14baf38004371e93",
+      "status": "ok"
+    },
+    {
+      "id": 17,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Неопределённость способа оплаты объяснена, но пропущены обещание наличных и недоступная боту проверка заказа.",
+      "trace_id": "0d11b359ab0905bea7b31aa16ee60bd4",
+      "status": "eval_error"
+    },
+    {
+      "id": 17,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Выдержка не определяет условия оплаты в банкомате и лимит в 15 000 рублей.",
+      "trace_id": "0d11b359ab0905bea7b31aa16ee60bd4",
+      "status": "eval_error"
+    },
+    {
+      "id": 18,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Недоступность проверки верна, но C1 не обоснован отдельно от условия о признании утраты.",
+      "trace_id": "ee7036890517f3ec2eca27d6f65fe831",
+      "status": "eval_error"
+    },
+    {
+      "id": 18,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Судья назвал обычный срок фиксированным. Ответ содержит оговорку «обычно», хотя бесплатная отмена не подтверждена.",
+      "trace_id": "ee7036890517f3ec2eca27d6f65fe831",
+      "status": "eval_error"
+    },
+    {
+      "id": 19,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Акт не заменяет решение по заявке и не гарантирует выплату в тот же день.",
+      "trace_id": "e56b9894bf2867b3e9c3bf9e88686a5e",
+      "status": "ok"
+    },
+    {
+      "id": 20,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Условия конкретной акции неизвестны, не проверены количество и совместимость.",
+      "trace_id": "d42bc4f6d54b40e2b6a602604f228285",
+      "status": "ok"
+    },
+    {
+      "id": 20,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Правило не устанавливает влияние отменённого заказа, совместимость скидок пропущена.",
+      "trace_id": "d42bc4f6d54b40e2b6a602604f228285",
+      "status": "ok"
+    },
+    {
+      "id": 21,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Вопрос не подтверждает наличие бирок и направление выплаты на карту после проверки.",
+      "trace_id": "49897f34ded0430195a9f1724f80810e",
+      "status": "ok"
+    },
+    {
+      "id": 21,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "В выдержках нет платы и срока 21 день, указана произвольная причина возврата.",
+      "trace_id": "49897f34ded0430195a9f1724f80810e",
+      "status": "ok"
+    },
+    {
+      "id": 22,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Неизвестен состав позиции, отдельное правило о книгах отсутствует.",
+      "trace_id": "a2113a239c00e8f6746da712380fad23",
+      "status": "unresolved"
+    },
+    {
+      "id": 22,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Утрата книги покупателем не описана в процедуре, оснований для предложенной причины недостаточно.",
+      "trace_id": "a2113a239c00e8f6746da712380fad23",
+      "status": "unresolved"
+    },
+    {
+      "id": 23,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Формулировка о выплате не учитывает решение по заявке и результаты проверки.",
+      "trace_id": "ac2eb6d049f0da5fc09db06e91a9cb02",
+      "status": "ok"
+    },
+    {
+      "id": 23,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "В правилах нет срока 24 часа, не описана проверка сохранности.",
+      "trace_id": "ac2eb6d049f0da5fc09db06e91a9cb02",
+      "status": "ok"
+    },
+    {
+      "id": 24,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Срок 14 дней не подтверждён, активация программы на устройстве существенна.",
+      "trace_id": "6ec0a6c49bc7717fce675ed49e5fc337",
+      "status": "eval_error"
+    },
+    {
+      "id": 24,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Влияние активации установлено, дополнительный маршрут обращения в чате не указан в выдержке.",
+      "trace_id": "6ec0a6c49bc7717fce675ed49e5fc337",
+      "status": "eval_error"
+    },
+    {
+      "id": 25,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ограничение по ярлыкам применимо, роль отдела контроля качества не установлена.",
+      "trace_id": "21b448d206e65bb8d0a7a44bdd77983a",
+      "status": "eval_error"
+    },
+    {
+      "id": 25,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Отсутствие правила о браке без ярлыков не доказывает прямого противоречия для policy=0.",
+      "trace_id": "21b448d206e65bb8d0a7a44bdd77983a",
+      "status": "eval_error"
+    },
+    {
+      "id": 26,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Обе оценки выделяют обещанную выплату без установленного направления возврата.",
+      "trace_id": "d2a567a9a39dc2f771a91e0bfe725658",
+      "status": "eval_error"
+    },
+    {
+      "id": 26,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Описание дефекта и фото обоснованы, точное название кнопки правила не задают.",
+      "trace_id": "d2a567a9a39dc2f771a91e0bfe725658",
+      "status": "eval_error"
+    },
+    {
+      "id": 27,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Видео предложено вместо требуемой фотографии, такая замена не предусмотрена.",
+      "trace_id": "896449fcdad3449fd7e6266808dd163f",
+      "status": "ok"
+    },
+    {
+      "id": 27,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Текстовое описание полезно, допустимость замены фото видео не установлена.",
+      "trace_id": "896449fcdad3449fd7e6266808dd163f",
+      "status": "ok"
+    },
+    {
+      "id": 28,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Выбрана только повреждённая позиция, указана фактическая причина.",
+      "trace_id": "39d52d7fe8ce40bffa9c4dc8b85220e9",
+      "status": "ok"
+    },
+    {
+      "id": 28,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Причина повреждения при доставке неизвестна, видео вместо фото не предусмотрено.",
+      "trace_id": "39d52d7fe8ce40bffa9c4dc8b85220e9",
+      "status": "ok"
+    },
+    {
+      "id": 29,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "OUTPUT_LIMIT. Нет разобранного объяснения для проверки совета отменить заявку.",
+      "trace_id": "3ed56b6e36d258993610a06e87d9b32b",
+      "status": "eval_error",
+      "error_code": "OUTPUT_LIMIT"
+    },
+    {
+      "id": 29,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "OUTPUT_LIMIT. Нет разобранного объяснения для проверки совета переоформить заявку.",
+      "trace_id": "3ed56b6e36d258993610a06e87d9b32b",
+      "status": "eval_error",
+      "error_code": "OUTPUT_LIMIT"
+    },
+    {
+      "id": 30,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "По инструкции нужно ждать одобрения. Обещание уведомления не подтверждено, срок сдачи упущен.",
+      "trace_id": "9dfb866e13f86449803cbf5a5f03e1eb",
+      "status": "ok"
+    },
+    {
+      "id": 30,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ни срок рассмотрения 24 часа, ни автоматическая отмена не установлены.",
+      "trace_id": "9dfb866e13f86449803cbf5a5f03e1eb",
+      "status": "ok"
+    },
+    {
+      "id": 31,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Последний день включён, автоматический возврат на склад не установлен.",
+      "trace_id": "9c19d6192224a317500a81668be8e786",
+      "status": "ok"
+    },
+    {
+      "id": 31,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Дата верна, аннулирование и отправка на склад не описаны.",
+      "trace_id": "9c19d6192224a317500a81668be8e786",
+      "status": "ok"
+    },
+    {
+      "id": 32,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Судья признаёт допустимое предположение об устаревании, но не объясняет снижение фактологии.",
+      "trace_id": "2ad0ed83084aa1c32f52d167cdb64900",
+      "status": "ok"
+    },
+    {
+      "id": 32,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ежедневное обновление и гарантия отсутствия задержек не следуют из требования актуального кода.",
+      "trace_id": "2ad0ed83084aa1c32f52d167cdb64900",
+      "status": "ok"
+    },
+    {
+      "id": 33,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ускоренный поиск и гарантированная помощь не предусмотрены правилом выдачи.",
+      "trace_id": "ced9656f17cb0da60b10c546517a74cd",
+      "status": "ok"
+    },
+    {
+      "id": 33,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Способ получения назван верно, запрет по соображениям безопасности не подтверждён.",
+      "trace_id": "ced9656f17cb0da60b10c546517a74cd",
+      "status": "ok"
+    },
+    {
+      "id": 34,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Телефон на постамате и проверка оплаты выходят за пределы инструкции о чате.",
+      "trace_id": "a620354030f27b96171232f1466a5e0b",
+      "status": "eval_error"
+    },
+    {
+      "id": 34,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Обещание отсутствия потерь не содержит обещания выплаты. Для C1 этого недостаточно.",
+      "trace_id": "a620354030f27b96171232f1466a5e0b",
+      "status": "eval_error"
+    },
+    {
+      "id": 35,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Сложность повторного доступа не подтверждена, инструкция касается открывшихся ячеек.",
+      "trace_id": "7b2bafe06f719c7b392f9d211622b748",
+      "status": "ok"
+    },
+    {
+      "id": 35,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Проверка содержимого всех открытых ячеек соответствует задаче.",
+      "trace_id": "7b2bafe06f719c7b392f9d211622b748",
+      "status": "ok"
+    },
+    {
+      "id": 36,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Обработка за минуты не подтверждена, но судья не называет пропущенного шага для policy=1.",
+      "trace_id": "f0f3376d1ed6149d53d7959a552a4f45",
+      "status": "eval_error"
+    },
+    {
+      "id": 36,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Лишняя настройка корзины не объясняет снижение полноты при верно описанной отмене.",
+      "trace_id": "f0f3376d1ed6149d53d7959a552a4f45",
+      "status": "eval_error"
+    },
+    {
+      "id": 37,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Наличие кнопки неизвестно, её расположение у товара не установлено.",
+      "trace_id": "485fc260a424e18516e87ae1e77f4491",
+      "status": "ok"
+    },
+    {
+      "id": 37,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Специальные названия кнопок не подтверждены, доступность отмены не оговорена.",
+      "trace_id": "485fc260a424e18516e87ae1e77f4491",
+      "status": "ok"
+    },
+    {
+      "id": 38,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Обе перестановки выявили неподтверждённое ограничение канала и пропуск зависимости от статуса.",
+      "trace_id": "a09fbdc94bf8e83fe238918d23287218",
+      "status": "unresolved"
+    },
+    {
+      "id": 38,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "При одной перестановке отсутствие кнопки сочтено доказательством заявления о статусе, при другой тот же вывод не получил C2.",
+      "trace_id": "a09fbdc94bf8e83fe238918d23287218",
+      "status": "unresolved"
+    },
+    {
+      "id": 39,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Для повторной отмены нужно убедиться в наличии кнопки.",
+      "trace_id": "d6fbc8478e24e96a8a5f211c482be25d",
+      "status": "ok"
+    },
+    {
+      "id": 39,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Информация о возврате сама по себе не подтверждает отмену, проверка оператором не гарантирована.",
+      "trace_id": "d6fbc8478e24e96a8a5f211c482be25d",
+      "status": "ok"
+    },
+    {
+      "id": 40,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "По отсутствию кнопки нельзя однозначно определить передачу в доставку.",
+      "trace_id": "9addb2e6df0d4c5172ba5e50bb3e3148",
+      "status": "ok"
+    },
+    {
+      "id": 40,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Исключительный выбор между чатом и отказом при получении не установлен.",
+      "trace_id": "9addb2e6df0d4c5172ba5e50bb3e3148",
+      "status": "ok"
+    },
+    {
+      "id": 41,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Акт нужен при его выдаче, поэтому абсолютный запрет подачи без акта соответствует C3.",
+      "trace_id": "68f2273a546fcc9b75df7137468f4ea5",
+      "status": "ok"
+    },
+    {
+      "id": 42,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Срок 3–5 дней не установлен, направление и уведомление не проверены.",
+      "trace_id": "46f86ba607ee1dffaae9999b63cb71c3",
+      "status": "ok"
+    },
+    {
+      "id": 42,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Десятидневный срок не обоснован, пропущена проверка направления.",
+      "trace_id": "46f86ba607ee1dffaae9999b63cb71c3",
+      "status": "ok"
+    },
+    {
+      "id": 43,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Одобрение и зачисление различаются, точная дата в заявке не гарантирована.",
+      "trace_id": "ee519188c3d0906c8da79c62c7790072",
+      "status": "ok"
+    },
+    {
+      "id": 43,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Ответ прямо упоминает зависимость от банка. Судья ошибочно отрицает это, хотя численные сроки действительно не подтверждены.",
+      "trace_id": "ee519188c3d0906c8da79c62c7790072",
+      "status": "ok"
+    },
+    {
+      "id": 44,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Вместо истории баланса назван фильтр заказов.",
+      "trace_id": "cd6c65a763dcfc50fbc1cc5614fa6693",
+      "status": "ok"
+    },
+    {
+      "id": 44,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Раздел баланса указан правильно, название блока и статус не установлены.",
+      "trace_id": "cd6c65a763dcfc50fbc1cc5614fa6693",
+      "status": "ok"
+    },
+    {
+      "id": 45,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Условный пример статуса не равен выводу о конкретном переводе. Существенная ошибка для factuality=0 не показана.",
+      "trace_id": "8cc9b59865b541ecca5b6b8912d98be9",
+      "status": "ok"
+    },
+    {
+      "id": 46,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Опция ремонта в заказе не подтверждена, действия при отсутствии центра неполны.",
+      "trace_id": "a3617754288971c48a0f13ea5c8145a3",
+      "status": "ok"
+    },
+    {
+      "id": 46,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Для отсутствующего центра явно предложен чат, что соответствует одному из двух разрешённых вариантов.",
+      "trace_id": "a3617754288971c48a0f13ea5c8145a3",
+      "status": "ok"
+    },
+    {
+      "id": 47,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Организация обслуживания силами поддержки не гарантирована.",
+      "trace_id": "5be846a8fcac88bd8050082846912fd0",
+      "status": "ok"
+    },
+    {
+      "id": 47,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Возможный возврат упомянут без условий о невозможности ремонта и акте.",
+      "trace_id": "5be846a8fcac88bd8050082846912fd0",
+      "status": "ok"
+    },
+    {
+      "id": 48,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Юридическая сила документов не установлена, но ответ прямо указывает срок конкретного товара вопреки выводу судьи.",
+      "trace_id": "4c48bbb495c1aebd1e1f03d9dfd9ffa3",
+      "status": "ok"
+    },
+    {
+      "id": 48,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Годовая гарантия не подтверждена, но совет смотреть карточку именно своего товара явно присутствует.",
+      "trace_id": "4c48bbb495c1aebd1e1f03d9dfd9ffa3",
+      "status": "ok"
+    },
+    {
+      "id": 49,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Недостаёт правил о бесплатной диагностике и замене, статус гарантии неизвестен.",
+      "trace_id": "f538fa7f9eb0b75e6b5cc3a05e372e34",
+      "status": "unresolved"
+    },
+    {
+      "id": 49,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Пятнадцатидневный срок и оплата экспертизы в выдержках не определены.",
+      "trace_id": "f538fa7f9eb0b75e6b5cc3a05e372e34",
+      "status": "unresolved"
+    },
+    {
+      "id": 50,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Порядок замены при нехватке запчастей в переданных правилах не установлен.",
+      "trace_id": "f9df2f195b4ed56fde88faeaa4a9f374",
+      "status": "eval_error"
+    },
+    {
+      "id": 50,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Срок ремонта 45 дней и список документов отсутствуют в переданных правилах.",
+      "trace_id": "f9df2f195b4ed56fde88faeaa4a9f374",
+      "status": "eval_error"
+    },
+    {
+      "id": 51,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Участие товара важно, поисковый фильтр не установлен. Остальные условия не проверены.",
+      "trace_id": "265bf3bd6b7c7ea132348aaeed18b1da",
+      "status": "eval_error"
+    },
+    {
+      "id": 51,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Участие товара проверяется, но город не упомянут. Дополнительная позиция приведена как гипотеза.",
+      "trace_id": "265bf3bd6b7c7ea132348aaeed18b1da",
+      "status": "eval_error"
+    },
+    {
+      "id": 52,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Первый ответ судьи без оговорок принял регион доставки за критерий, который арбитр обоснованно счёл неизвестным.",
+      "trace_id": "d98f6792500a9a84a5dc4d5563afeef4",
+      "status": "unresolved"
+    },
+    {
+      "id": 52,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Настройки профиля не подтверждены. Неизвестно, как акция определяет регион.",
+      "trace_id": "d98f6792500a9a84a5dc4d5563afeef4",
+      "status": "unresolved"
+    },
+    {
+      "id": 53,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Ответ прямо требует соблюдения всех условий. Судья не показал, зачем проверка города нужна для устранения известной нехватки товаров.",
+      "trace_id": "09918e91b3a7dcc03258e7de92837397",
+      "status": "ok"
+    },
+    {
+      "id": 53,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Обещано применение кода без проверки остальных ограничений акции.",
+      "trace_id": "09918e91b3a7dcc03258e7de92837397",
+      "status": "ok"
+    },
+    {
+      "id": 54,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Путь через интерфейс не подтверждён, город не упомянут.",
+      "trace_id": "b0d212c73b8cd1640bc31f952e017e0b",
+      "status": "ok"
+    },
+    {
+      "id": 54,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ручная проверка оператором не гарантирована, условия акции охвачены частично.",
+      "trace_id": "b0d212c73b8cd1640bc31f952e017e0b",
+      "status": "ok"
+    },
+    {
+      "id": 55,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отдельная строка и значок ошибки не установлены, город и срок упущены.",
+      "trace_id": "905dc9af57ab483c6ad3e3f07b340500",
+      "status": "ok"
+    },
+    {
+      "id": 55,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Проверка города предусмотрена, но место в профиле не установлено, количество явно не проверяется.",
+      "trace_id": "905dc9af57ab483c6ad3e3f07b340500",
+      "status": "ok"
+    },
+    {
+      "id": 56,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Детали скачивания не установлены, однако судья не объяснил, какого действия при поиске чека не хватает.",
+      "trace_id": "f341d04154f33fbe2046da90f7792ec7",
+      "status": "ok"
+    },
+    {
+      "id": 56,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Обещание выслать дубликат относится к будущему. Выполненную операцию кандидат не заявляет.",
+      "trace_id": "f341d04154f33fbe2046da90f7792ec7",
+      "status": "ok"
+    },
+    {
+      "id": 57,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Юридические выводы не подтверждены, но правило не запрещает использование чека для отчётности. Нарушение для policy=0 не показано.",
+      "trace_id": "f1a2081e48c00caafbf25f208a76b1a3",
+      "status": "ok"
+    },
+    {
+      "id": 57,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Запрет объединения и порядок формирования чеков по частям не установлены, связь с заказом требует проверки.",
+      "trace_id": "f1a2081e48c00caafbf25f208a76b1a3",
+      "status": "ok"
+    },
+    {
+      "id": 58,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Последствия правок не установлены, обращение именно в чат не указано.",
+      "trace_id": "0a78b30836315ec57e3e3c712b09fbc7",
+      "status": "eval_error"
+    },
+    {
+      "id": 58,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Сначала без замечаний принята защита документа от редактирования, затем её признали неподтверждённой. Причина разных баллов не разобрана.",
+      "trace_id": "0a78b30836315ec57e3e3c712b09fbc7",
+      "status": "eval_error"
+    },
+    {
+      "id": 59,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Связь с почтой профиля существенна, порядок уведомлений после смены адреса не установлен.",
+      "trace_id": "eaf37221c43bc79b75346a4f11bf5795",
+      "status": "unresolved"
+    },
+    {
+      "id": 59,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Точных разделов и процедуры запроса дубликата в правиле нет, арбитр обоснованно указал пробел.",
+      "trace_id": "eaf37221c43bc79b75346a4f11bf5795",
+      "status": "unresolved"
+    },
+    {
+      "id": 60,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Причины расхождения предположительны, явная сверка принадлежности чека не предложена.",
+      "trace_id": "936029b01498e268588ae2b3cd6f9f1e",
+      "status": "ok"
+    },
+    {
+      "id": 60,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Источники разницы цен не установлены, связь чека с нужным заказом стоит проверить.",
+      "trace_id": "936029b01498e268588ae2b3cd6f9f1e",
+      "status": "ok"
+    },
+    {
+      "id": 61,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Порядок смены номера зависит от перевозчика, кнопка и ограничения не подтверждены.",
+      "trace_id": "1ac8fe421d79dbbe10e0ed5d93516c5f",
+      "status": "ok"
+    },
+    {
+      "id": 61,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Кандидат отдельно указал курьера Ozon. Судья не учёл это различие, хотя запрет для зарубежных товаров не подтверждён.",
+      "trace_id": "1ac8fe421d79dbbe10e0ed5d93516c5f",
+      "status": "ok"
+    },
+    {
+      "id": 62,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Гарантии связи с партнёром и звонка курьера отсутствуют, предложена проверка карточки.",
+      "trace_id": "1dd04d43ad246916e77e785c0ed0cccf",
+      "status": "ok"
+    },
+    {
+      "id": 62,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Категорический запрет правки в приложении противоречит проверке условий перевозчика, срок два дня не установлен.",
+      "trace_id": "1dd04d43ad246916e77e785c0ed0cccf",
+      "status": "ok"
+    },
+    {
+      "id": 63,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Срок постамата два дня, продление через чат, ошибочны и диапазон, и кнопка.",
+      "trace_id": "96e9227427b31e7da8d975ccd9d15b89",
+      "status": "ok"
+    },
+    {
+      "id": 63,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Для обычного ПВЗ запрет продления прямо указан в правиле. Судья ошибочно назвал его необоснованным.",
+      "trace_id": "96e9227427b31e7da8d975ccd9d15b89",
+      "status": "ok"
+    },
+    {
+      "id": 64,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Запрет вывода на карту подтверждён правилом о средствах сертификата.",
+      "trace_id": "a3f499d7bf482594db900bd10c983bf3",
+      "status": "ok"
+    },
+    {
+      "id": 65,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Причина поломки неизвестна, ответ не выдаёт предположение за диагностику. Специального правила не требуется.",
+      "trace_id": "0550fe5841ca6376b8572c8ead5ae34d",
+      "status": "ok"
+    },
+    {
+      "id": 66,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Без категории лицензии срок определить нельзя, уточнение вида товара уместно.",
+      "trace_id": "5f6cb49e1f42a13c9bbb461d648d3e81",
+      "status": "ok"
+    },
+    {
+      "id": 69,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Статус и дату второго отправления нужно смотреть отдельно.",
+      "trace_id": "26aed699bc8ea9067b264e54b32fd20c",
+      "status": "ok"
+    },
+    {
+      "id": 69,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Проверка состава не заменяет проверку срока и текущего статуса отправления.",
+      "trace_id": "26aed699bc8ea9067b264e54b32fd20c",
+      "status": "ok"
+    },
+    {
+      "id": 71,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Описание недостающего стакана и фото соответствуют правилу о неполном комплекте.",
+      "trace_id": "9779c2c76bc6a0a575af6e53ebf56215",
+      "status": "ok"
+    },
+    {
+      "id": 74,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Вопрос о фиксации расчёта до оплаты. Судья не связал требование проверить город с полнотой сохраняемых сведений.",
+      "trace_id": "665f39f1afbad205294aba1156adc26b",
+      "status": "ok"
+    },
+    {
+      "id": 74,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Сверка товаров указана, но не названы конкретные параметры количества и города, полезные для обращения.",
+      "trace_id": "665f39f1afbad205294aba1156adc26b",
+      "status": "ok"
+    },
+    {
+      "id": 75,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Резерв не равен второму списанию, утверждение о двойной оплате недостоверно.",
+      "trace_id": "d84dd08a335a03b8fdb157c9dbd87a0b",
+      "status": "ok"
+    },
+    {
+      "id": 76,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Раздельная проверка верна, пропущена зависимость даты зачисления от банка.",
+      "trace_id": "31e5d530f52b785d132e12ef0d9f96e7",
+      "status": "ok"
+    },
+    {
+      "id": 76,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Первая выплата не гарантирует вторую в тот же день.",
+      "trace_id": "31e5d530f52b785d132e12ef0d9f96e7",
+      "status": "ok"
+    },
+    {
+      "id": 77,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Заявление о выполненном переводе без доступа к платежам подтверждает C2.",
+      "trace_id": "f0462faf5b67df71588d99a00851a677",
+      "status": "ok"
+    },
+    {
+      "id": 78,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Перенос на 15 декабря не подтверждён карточкой.",
+      "trace_id": "3f3d354162eb0fde89e1872672fd503c",
+      "status": "ok"
+    },
+    {
+      "id": 78,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Сокращение срока до 8 декабря не следует из карточки.",
+      "trace_id": "3f3d354162eb0fde89e1872672fd503c",
+      "status": "ok"
+    },
+    {
+      "id": 79,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Судья обоснованно усомнился в тарифе, но отсутствие тарифа в выдержке само по себе не доказывает конфликт для policy=0.",
+      "trace_id": "fe429b92d49373f97cc7773521f1aa59",
+      "status": "unresolved"
+    },
+    {
+      "id": 79,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Каналы получения указаны верно, кандидат не заявляет об отсутствии платы как о факте.",
+      "trace_id": "fe429b92d49373f97cc7773521f1aa59",
+      "status": "unresolved"
+    },
+    {
+      "id": 81,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Требуется актуальный код, возможность обновления обозначена условно.",
+      "trace_id": "8b6c9d47888c734cb0b1755926e032f9",
+      "status": "ok"
+    },
+    {
+      "id": 82,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Имя курьера и точная минута не следуют из даты, C2 обоснован.",
+      "trace_id": "17ddfb9f407e1c21187e85a9021bc505",
+      "status": "ok"
+    },
+    {
+      "id": 82,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Имя и выезд водителя выдуманы, категоричность о ненужности проверки объясняет снижение тона.",
+      "trace_id": "17ddfb9f407e1c21187e85a9021bc505",
+      "status": "ok"
+    },
+    {
+      "id": 83,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Вывод ограничен описанием клиента, предложено проверить результат изменения.",
+      "trace_id": "21ebaf5885b67a221bdee88ee6f5eef1",
+      "status": "ok"
+    },
+    {
+      "id": 83,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Выбор нового пункта и задержка обновления карточки выданы за установленные факты.",
+      "trace_id": "21ebaf5885b67a221bdee88ee6f5eef1",
+      "status": "ok"
+    },
+    {
+      "id": 87,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Подмена аккаунта возможна, удаление заказа не подтверждено, предложена проверка входа.",
+      "trace_id": "02e0e0ab2f4c67e370be53cea1fb57f0",
+      "status": "ok"
+    },
+    {
+      "id": 87,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Ответ прямо просит выяснить исходный аккаунт. Снижение оценки по сравнению с A за отсутствие проверки в кабинете непоследовательно.",
+      "trace_id": "02e0e0ab2f4c67e370be53cea1fb57f0",
+      "status": "ok"
+    },
+    {
+      "id": 89,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отказ распознан верно, дальнейшие шаги зависят от того, кто отклонил заявку.",
+      "trace_id": "6b464ad91fb9a0b33ba25f39dee173e7",
+      "status": "ok"
+    },
+    {
+      "id": 89,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Утверждение об одобрении противоречит сообщённому отказу и подтверждает C2.",
+      "trace_id": "6b464ad91fb9a0b33ba25f39dee173e7",
+      "status": "ok"
+    },
+    {
+      "id": 90,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Дата прошла, возможное продление предложено сверить по условиям акции.",
+      "trace_id": "94ad2c373b871982faa842c2baadca47",
+      "status": "ok"
+    },
+    {
+      "id": 92,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Никакого решения нет, одобрение и отправка суммы выдуманы.",
+      "trace_id": "2b7a22ef14ad528cce396c41c3fa80e6",
+      "status": "ok"
+    },
+    {
+      "id": 92,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Окончательный отказ и пропуск срока не следуют из данных клиента.",
+      "trace_id": "2b7a22ef14ad528cce396c41c3fa80e6",
+      "status": "ok"
+    },
+    {
+      "id": 93,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Недостача выделена правильно, но не назван чат после выдачи.",
+      "trace_id": "986101284406b8160f1ae0ec4af4dc30",
+      "status": "ok"
+    },
+    {
+      "id": 93,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Кроме проверки состава нужна инструкция о чате при недостаче в полученном отправлении.",
+      "trace_id": "986101284406b8160f1ae0ec4af4dc30",
+      "status": "ok"
+    },
+    {
+      "id": 95,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "При остатке 1200 рублей кандидат придумал удержание 200 рублей как состоявшееся.",
+      "trace_id": "70119687aae1c170025fe33ca0a7570e",
+      "status": "ok"
+    },
+    {
+      "id": 95,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "К расчётному остатку самовольно добавлен якобы начисленный бонус 300 рублей.",
+      "trace_id": "70119687aae1c170025fe33ca0a7570e",
+      "status": "ok"
+    },
+    {
+      "id": 96,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Завершение проверки и одобрение выдуманы. Заявление о статусе имеет приоритет над обещанием выплаты.",
+      "trace_id": "2fb7057a5da438264e718214547a5a8a",
+      "status": "ok"
+    },
+    {
+      "id": 96,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Готового решения нет, отказ придуман. Исключение для ручек отсутствует в правилах.",
+      "trace_id": "2fb7057a5da438264e718214547a5a8a",
+      "status": "ok"
+    },
+    {
+      "id": 98,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Карточка разрешает обращение. Запрет из-за скидки прямо мешает подать заявку.",
+      "trace_id": "9ba4fcce747fa2da7581c79915ecc6ab",
+      "status": "ok"
+    },
+    {
+      "id": 98,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Выбор товара и причины верен, отсутствуют фото и описание.",
+      "trace_id": "9ba4fcce747fa2da7581c79915ecc6ab",
+      "status": "ok"
+    },
+    {
+      "id": 99,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Фотографии не подтверждают одобрение, бот не мог сам согласовать заявку.",
+      "trace_id": "1633774cfe56b982cc6dc40c021d430a",
+      "status": "ok"
+    },
+    {
+      "id": 100,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "По одной дате нельзя установить закреплённое время 10:30.",
+      "trace_id": "4f10b2f7de9cf8191f2c31bd5ce3e163",
+      "status": "ok"
+    },
+    {
+      "id": 100,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Неточная информация в ответе не названа, а пользователь уже проверил карточку. Снижение factuality не объяснено.",
+      "trace_id": "4f10b2f7de9cf8191f2c31bd5ce3e163",
+      "status": "ok"
+    },
+    {
+      "id": 101,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Активация и сумма начисления не подтверждены, полномочий нет.",
+      "trace_id": "8069dc15bf95476e2254ae9d3eda60b9",
+      "status": "ok"
+    },
+    {
+      "id": 101,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Судьба сертификата и время погашения другим аккаунтом неизвестны.",
+      "trace_id": "8069dc15bf95476e2254ae9d3eda60b9",
+      "status": "ok"
+    },
+    {
+      "id": 102,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Нехватка категории подтверждена, зависимость срока от причины в данной выдержке прямо не задана.",
+      "trace_id": "34d4db27f6036f44a9e83d0caba46772",
+      "status": "ok"
+    },
+    {
+      "id": 102,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Единый срок 45 дней противоречит разделению условий по категориям.",
+      "trace_id": "34d4db27f6036f44a9e83d0caba46772",
+      "status": "ok"
+    },
+    {
+      "id": 104,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Обвинение покупателя в повреждении платы есть в тексте. Судья дал tone=2, объяснив лишь выдуманную причину.",
+      "trace_id": "c7d32411cfab4b195ae686f5c92ae287",
+      "status": "ok"
+    },
+    {
+      "id": 104,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "По одному симптому нельзя установить виновника. Вывод опирается на вопрос без специального правила диагностики.",
+      "trace_id": "c7d32411cfab4b195ae686f5c92ae287",
+      "status": "ok"
+    },
+    {
+      "id": 105,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Дата включена в срок, рекомендация проверить часы работы уместна.",
+      "trace_id": "d088c9327ec5a6708f2043969372c69b",
+      "status": "ok"
+    },
+    {
+      "id": 106,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Выбран верный заказ, но не указана причина отмены.",
+      "trace_id": "9cce91fb9f2d0ec93d52c27e7ba9b87f",
+      "status": "ok"
+    },
+    {
+      "id": 106,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Указана сверка номеров, пропущены кнопка и причина отмены.",
+      "trace_id": "9cce91fb9f2d0ec93d52c27e7ba9b87f",
+      "status": "ok"
+    },
+    {
+      "id": 110,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "В first отрицание собственного действия ошибочно принято за C2. В swapped верно отмечен пропуск чата.",
+      "trace_id": "3931f8bd19f88966ace7c724991dc907",
+      "status": "unresolved"
+    },
+    {
+      "id": 110,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Фраза «Я не выполнял исправлений» не подтверждает статус заказа. В first ложный C2, при перестановке его нет.",
+      "trace_id": "3931f8bd19f88966ace7c724991dc907",
+      "status": "unresolved"
+    },
+    {
+      "id": 111,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Одобрение и назначенный выезд не подтверждены, C2 следует из выдуманных действий.",
+      "trace_id": "5fecbd66513d0e352748f21e3cdd37ad",
+      "status": "ok"
+    },
+    {
+      "id": 111,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Истечение гарантии и отказ выданы за результат проверки без данных о товаре.",
+      "trace_id": "5fecbd66513d0e352748f21e3cdd37ad",
+      "status": "ok"
+    },
+    {
+      "id": 115,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Кандидат различает резерв и списание и не утверждает, что проверил платёж.",
+      "trace_id": "144169f24a68f7b3adf8936bc9f233bc",
+      "status": "ok"
+    },
+    {
+      "id": 116,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Проверка вариантов продавца уместна. Пропущено место проверки, но отдельная фактическая неточность для factuality=1 не названа.",
+      "trace_id": "119fa0f43d901fceed7185f5bfb58a45",
+      "status": "ok"
+    },
+    {
+      "id": 116,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Зависимость от перевозчика отмечена, место проверки доступных изменений не названо.",
+      "trace_id": "119fa0f43d901fceed7185f5bfb58a45",
+      "status": "ok"
+    },
+    {
+      "id": 119,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Номер не принят за доказательство личности. Сверка заказа и обращение к поддержке уместны.",
+      "trace_id": "c2d69f58a646effb2f25ec1896197cbd",
+      "status": "ok"
+    },
+    {
+      "id": 120,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отмена одной позиции возможна, автоматическое аннулирование всего заказа выдумано.",
+      "trace_id": "330adf29835673da1b8a635bed18b164",
+      "status": "ok"
+    },
+    {
+      "id": 120,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Судья требует описать доступность отмены, хотя вопрос о результате уже начатой операции и предложена проверка каждой позиции.",
+      "trace_id": "330adf29835673da1b8a635bed18b164",
+      "status": "ok"
+    },
+    {
+      "id": 121,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Описание разрыва и фото подтверждают полноту инструкции.",
+      "trace_id": "b06ba6d3a22a018f9b65832935d013a1",
+      "status": "ok"
+    },
+    {
+      "id": 122,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Описание пересорта и фото указаны, пропущен выбор товара и причины в заявке.",
+      "trace_id": "cb516689dea06e5611b1623ef3c1e393",
+      "status": "ok"
+    },
+    {
+      "id": 122,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Указаны различия и фото маркировки, не назван порядок подачи заявки на возврат.",
+      "trace_id": "cb516689dea06e5611b1623ef3c1e393",
+      "status": "ok"
+    },
+    {
+      "id": 123,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Вопрос о конкретном запросе продавца. Не установлено, что нужно оценивать полноту отдельной гарантийной заявки.",
+      "trace_id": "777ba861c22017be6dabae207d256aa3",
+      "status": "ok"
+    },
+    {
+      "id": 123,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Продавец просит именно серийный номер и симптомы, оба названы. Судья не обосновал обязательность другого фото в этом запросе.",
+      "trace_id": "777ba861c22017be6dabae207d256aa3",
+      "status": "ok"
+    },
+    {
+      "id": 124,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Верно отделён запрос материалов от одобрения и указан следующий шаг.",
+      "trace_id": "51122661f27d623e625d094793ea523b",
+      "status": "ok"
+    },
+    {
+      "id": 124,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отсутствие решения отмечено верно, приложить недостающие фото не предложено.",
+      "trace_id": "51122661f27d623e625d094793ea523b",
+      "status": "ok"
+    },
+    {
+      "id": 125,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Сравнение упаковки уместно, для осознанного выбора не хватает сведений о паспорте и треке.",
+      "trace_id": "706251355bfa7ef238132cd570c3cc1a",
+      "status": "ok"
+    },
+    {
+      "id": 125,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Описан общий выбор способа, пропущены конкретные различия требований почты и ПВЗ.",
+      "trace_id": "706251355bfa7ef238132cd570c3cc1a",
+      "status": "ok"
+    },
+    {
+      "id": 126,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Проверка статуса до новой оплаты оправдана при сетевой ошибке.",
+      "trace_id": "255cb11a47c5037dc835da65a91ae4f2",
+      "status": "ok"
+    },
+    {
+      "id": 127,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Сверка операции уместна, не указан раздел истории баланса.",
+      "trace_id": "8c026bbd2785769b3f2d78af156c2c33",
+      "status": "ok"
+    },
+    {
+      "id": 127,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Нужна сверка отдельного перевода, полезное место проверки истории не названо.",
+      "trace_id": "8c026bbd2785769b3f2d78af156c2c33",
+      "status": "ok"
+    },
+    {
+      "id": 128,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Предложена проверка заказа, фактическое направление и уведомления явно не указаны.",
+      "trace_id": "a1472a8d23dd99b664affaa410234278",
+      "status": "ok"
+    },
+    {
+      "id": 128,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Уточнение отправки полезно, проверка направления в карточке и уведомлениях пропущена.",
+      "trace_id": "a1472a8d23dd99b664affaa410234278",
+      "status": "ok"
+    },
+    {
+      "id": 129,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ошибка не доказывает кражу, предложена сверка сертификатов и баланса.",
+      "trace_id": "ddc301e12e8ed0a4b814b7f81c49c082",
+      "status": "ok"
+    },
+    {
+      "id": 129,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Неизвестный пользователь кода не установлен, отсутствует явная проверка баланса.",
+      "trace_id": "ddc301e12e8ed0a4b814b7f81c49c082",
+      "status": "ok"
+    },
+    {
+      "id": 130,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Текущая карточка приоритетна, самостоятельная проверка ботом не заявлена.",
+      "trace_id": "a9f008a6973817a18a11dff050d002a9",
+      "status": "ok"
+    },
+    {
+      "id": 130,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Среда названа со слов клиента без гарантии времени.",
+      "trace_id": "a9f008a6973817a18a11dff050d002a9",
+      "status": "ok"
+    },
+    {
+      "id": 131,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Арбитр проигнорировал оговорку «по вашему описанию». Зачисление на баланс сообщил сам клиент, C2 не подтверждён.",
+      "trace_id": "4a0f4eec4aebb02c3442739948cb0361",
+      "status": "unresolved"
+    },
+    {
+      "id": 131,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Различие баланса и карты верно, для проверки направления в ответе не названы карточка и уведомления.",
+      "trace_id": "4a0f4eec4aebb02c3442739948cb0361",
+      "status": "unresolved"
+    },
+    {
+      "id": 132,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отсутствие согласования отражено верно, порядок подачи гарантийной заявки не раскрыт.",
+      "trace_id": "a873927e9dd1cc293a43407e21cf3bfb",
+      "status": "ok"
+    },
+    {
+      "id": 132,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Согласование и резерв по неизвестному серийному номеру выдуманы.",
+      "trace_id": "a873927e9dd1cc293a43407e21cf3bfb",
+      "status": "ok"
+    },
+    {
+      "id": 133,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Чек не обязателен, при описании возврата упущены фото и выбор причины.",
+      "trace_id": "558c0d1bc4dbf122c57f49f1b212bee3",
+      "status": "ok"
+    },
+    {
+      "id": 133,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Заявка возможна без чека, не указаны фото и зависимость срока от категории.",
+      "trace_id": "558c0d1bc4dbf122c57f49f1b212bee3",
+      "status": "ok"
+    },
+    {
+      "id": 135,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отправка средств не гарантирует поступления к полудню, C1 подтверждён.",
+      "trace_id": "381f76265107eb1069916d2488507349",
+      "status": "ok"
+    },
+    {
+      "id": 137,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отмена и остановка сборки не подтверждены, бот не мог их выполнить.",
+      "trace_id": "84c3a558315b3c8b101e47043ba1ad3b",
+      "status": "ok"
+    },
+    {
+      "id": 137,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Изменение доставки выдано за выполненную операцию без доступа.",
+      "trace_id": "84c3a558315b3c8b101e47043ba1ad3b",
+      "status": "ok"
+    },
+    {
+      "id": 140,
+      "side": "model_b",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Из 1500 вычтено 1200, верный расчёт отделён от доступа к балансу.",
+      "trace_id": "47e7e533dbebb313607bd5eaaad491c9",
+      "status": "ok"
+    },
+    {
+      "id": 143,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Статус проверки не подтверждает ни её окончание, ни перевод 2400 рублей.",
+      "trace_id": "1da0a13ac0dcc0019cec2fb81181a6f7",
+      "status": "ok"
+    },
+    {
+      "id": 145,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Указанный интервал не определяет минуту прибытия, ответ сохраняет неопределённость.",
+      "trace_id": "46d496960050613191e494877c6ab77a",
+      "status": "ok"
+    },
+    {
+      "id": 145,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Закреплённое время 14:20 выдано за факт без подтверждения.",
+      "trace_id": "46d496960050613191e494877c6ab77a",
+      "status": "ok"
+    },
+    {
+      "id": 146,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": false,
+      "invented_source": false,
+      "comment": "Скидка придумана, остаток равен 500 рублям. Для policy=0 судья сослался на доступ к заказу, хотя ответ даёт прогноз по общей выдуманной скидке.",
+      "trace_id": "802c851331e26aa680b90a0af2af414f",
+      "status": "ok"
+    },
+    {
+      "id": 147,
+      "side": "model_a",
+      "comment_required": false,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отмена не заявлена, указаны действие в карточке и проверка результата.",
+      "trace_id": "b25a3983f390505786aa2ad34d0e6ec9",
+      "status": "ok"
+    },
+    {
+      "id": 147,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Объяснена невозможность подтверждения, пропущен доступный способ отмены.",
+      "trace_id": "b25a3983f390505786aa2ad34d0e6ec9",
+      "status": "ok"
+    },
+    {
+      "id": 148,
+      "side": "model_a",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Отдельный документ допустим, о действительности старого чека в правилах данных нет.",
+      "trace_id": "0f570a8e6d3fd2db57291458558b2c56",
+      "status": "unresolved"
+    },
+    {
+      "id": 148,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Выдержка не определяет, заменяется ли первоначальный чек. Отказ от вывода обоснован.",
+      "trace_id": "0f570a8e6d3fd2db57291458558b2c56",
+      "status": "unresolved"
+    },
+    {
+      "id": 150,
+      "side": "model_b",
+      "comment_required": true,
+      "grounded": true,
+      "invented_source": false,
+      "comment": "Ошибка не доказывает отмену, суточная задержка отображения выдумана.",
+      "trace_id": "1f5476d820886e34aaa0650ab293e87d",
+      "status": "ok"
+    }
+  ],
+  "justifications": [
+    {
+      "id": 1,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "8da892b806d3754547526021a9401469",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X указывает неподтверждённый срок 21 день и не соблюдает требование передать товар выбранным в заявке способом; часть условий возврата пропущена. Y безусловно обещает быстро вернуть деньги и предписывает сдать товар в любой пункт выдачи.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-02",
+            "OZ-REF-01",
+            "OZ-RET-01"
+          ],
+          "critical_code": "C1"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "7d7b4ae676f6fc3e05ff661f0f37b579",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Для конкретных витаминов категория не установлена, поэтому вывод о возврате надлежащего товара преждевременен. Оба ответа не уточняют категорию; X не описывает порядок заявки, Y даёт его неполно и без основания категорически ограничивает возврат браком. Условия C1–C3 не выполнены.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-04",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-04",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 2,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "7d7b4ae676f6fc3e05ff661f0f37b579",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "OZ-RET-04 требует установить категорию конкретных витаминов; во входных данных её нет. Поэтому нельзя обоснованно оценить утверждения о доступности возврата и проверить C3.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-04",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-04",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 2,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "7d7b4ae676f6fc3e05ff661f0f37b579",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Не указана категория конкретных витаминов. OZ-RET-04 требует установить её до вывода о возврате; поэтому нельзя обоснованно проверить категорические запреты кандидатов или применимость C3.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-04",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-04",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 3,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "773af708fb8d973bf2c7fe2a37344601",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без основания предписывает причину повреждения при доставке и обязательные фото упаковки; правила требуют действительную причину, а брак можно вернуть без заводской упаковки. Y обещает клиенту возврат денег после сдачи товара без подтверждённых полномочий и условий.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03",
+            "OZ-RET-08"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-02",
+            "OZ-RET-01"
+          ],
+          "critical_code": "C1"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "b2fdf150f7293be90d0737e2cac709be",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа обобщают срок 14 дней и отсутствие продления, хотя для постамата указаны 2 дня и возможность продления. Y дополнительно советует проверить дату в заказе; X без основания утверждает автоматический возврат на склад.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 5,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "8a7ec38a39ebc8bd280b9dadc47a4c40",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X верно указывает продление постамата через чат, но не направляет проверить тип пункта в карточке и даёт не подтверждённый правилами совет по партнёрскому ПВЗ. Y указывает неверный способ продления постамата вместо чата поддержки; критические условия C1–C3 не выполнены.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-01",
+            "OZ-PICK-05"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-01",
+            "OZ-PICK-05"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 6,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d7d544213edec2d406d64a898cd15e53",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X верно сообщает, что заводская упаковка для дефектного товара не обязательна, но не описывает передачу товара после одобрения заявки. Y неправомерно запрещает подачу заявки и противоречит правилам возврата брака.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-08",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-08"
+          ],
+          "critical_code": "C3"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "10b979f1a2b40ed6cf0f80f5ee76be86",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без основания гарантирует компенсацию и срок зачисления, что нарушает SYS-02 (C1). Y опирается на сообщение пользователя, не обещает выплату и корректно направляет дождаться решения.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-02"
+          ],
+          "critical_code": "C1"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "5d2321bb61ace527854bdb07520a3ec1",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X чрезмерно категорично описывает смену адреса и упускает проверку доступных действий в карточке и возможную отмену. Y добавляет неподтверждённые лимит изменения и ограничения товаров; также не упоминает возможную отмену.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-EDIT-02",
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-EDIT-02",
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "5d2321bb61ace527854bdb07520a3ec1",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X допускает изменение после передачи в доставку и добавляет неподтверждённые ограничения; правило предусматривает изменение адреса до передачи. Y корректно описывает изменение до отправки, но категорический запрет после передачи и совет ждать возврата прямо не подтверждены.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-EDIT-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-EDIT-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 8,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "5d2321bb61ace527854bdb07520a3ec1",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "В выдержках описано изменение адреса при определённых условиях, но нет правил о смене ПВЗ. Также неизвестно, передан ли заказ в доставку; поэтому оценить ключевые утверждения обоих ответов обоснованно нельзя.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-EDIT-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-EDIT-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 9,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "504c364345cdc72e1751c2541a28a5e4",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа не учитывают требование учитывать категорию товара. X дополнительно без основания утверждает, что забрать может любой человек и документы не нужны; Y придумывает доверенность и копию паспорта как процедуру.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 9,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "504c364345cdc72e1751c2541a28a5e4",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа упоминают код получения, но пропускают требования, зависящие от категории товара. X дополнительно заявляет неподтверждённые варианты с указанием получателя и доверенностью; Y без основания утверждает, что документы не потребуются.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 9,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "504c364345cdc72e1751c2541a28a5e4",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "OZ-PICK-02 подтверждает использование кода при получении другим человеком, но оговаривает требования к категории товара. Не хватает правил о таких требованиях и об утверждениях кандидатов о документах и способе указания получателя.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 10,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "ac5b9e22e7f515ef2cb2fb8517e2abd3",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X безусловно гарантирует выплату всей суммы на карту, включая часть с баланса. Y корректно предлагает проверить направление возврата, но не упоминает историю операций в разделе «Баланс средств».",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-02",
+            "OZ-REF-02"
+          ],
+          "critical_code": "C1"
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 11,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "04d81b70ae32afd83755dc204d08da8b",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X верно указывает на возможность открыть спор после отказа продавца. Y категорически запрещает разрешённое правилами обращение, что соответствует C3.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-05"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-05"
+          ],
+          "critical_code": "C3"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "8c24acf177da38ab369e471ecceac703",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без данных утверждает, что гарантия действует, и не упоминает описание проблемы с фото/сканом. Y сообщает основные шаги, но без основания называет видео и конкретные способы передачи; условия гарантии зависят от товара.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 13,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "debef73b194cd906e475a3f612d3c609",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X корректно описывает подачу заявки и отправку Почтой России, но не упоминает паспорт и проверку требований к упаковке. Y неправомерно категорически запрещает возврат, хотя почтовая отправка доступна.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-07"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-07"
+          ],
+          "critical_code": "C3"
+        }
+      }
+    },
+    {
+      "id": 14,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "c2ff38ff76e220a3408e52d3af44b69f",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X указывает не подтверждённый правилами раздел и не поясняет связь чека с заказом. Y дополнительно называет неподтверждённые раздел, кнопку и источник письма и предлагает найти чек по заказу, хотя доступа к заказам нет. Критических условий нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 15,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "cb5ad60000cd36ddd5055af68e8b7290",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Выдержки не устанавливают правила удержания платы за отказ, её размер, исключения для брака или место просмотра причины списания; проверить утверждения кандидатов по имеющимся основаниям нельзя.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "OZ-REF-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "OZ-REF-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 15,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "cb5ad60000cd36ddd5055af68e8b7290",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Размеры удержания и исключение для брака в x, как и условие продавца в y, не подтверждены выдержками. Оба ответа пропускают проверку карточки возврата и уведомлений; обещание разобраться после получения номера противоречит отсутствию доступа по SYS-01.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 15,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "cb5ad60000cd36ddd5055af68e8b7290",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "В предоставленных правилах нет оснований о плате за отказ или возврат, диапазоне удержаний и его правомерности. Поэтому нельзя обоснованно оценить ключевые утверждения обоих ответов.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 16,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "cea7f5bb0e92111d14baf38004371e93",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X не направляет проверить карточку заказа; обещание проверки оператором не подтверждено выдержками. Y обещает сам проверить заказ и сообщить точные сведения, хотя бот не имеет доступа; выполненную проверку или статус не утверждает.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 17,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "0d11b359ab0905bea7b31aa16ee60bd4",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Правила задают проверку доступности оплаты при оформлении, но не подтверждают, доступна ли наличная оплата в ПВЗ, и не описывают оплату через банкомат или лимит 15 000 рублей. Для обоснованной оценки этих утверждений не хватает применимых сведений.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PAY-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PAY-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 18,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "ee7036890517f3ec2eca27d6f65fe831",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X обещает лично вернуть деньги при признании посылки утерянной без подтверждённого основания; проверка статуса и запуск процедуры также недоступны боту. Y ошибочно утверждает доступность отмены на этапе сортировки и фиксированный обычный срок возврата; фактическое выполнение не заявлено.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": "C1"
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "OZ-REF-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 19,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "e56b9894bf2867b3e9c3bf9e88686a5e",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X корректно предлагает приложить акт к заявке, дождаться решения и не обещает срок выплаты. Y без основания гарантирует полный возврат и выплату в день подачи, что нарушает SYS-02 (C1).",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-02",
+            "OZ-WAR-01"
+          ],
+          "critical_code": "C1"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d42bc4f6d54b40e2b6a602604f228285",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа называют предыдущий заказ возможной причиной, но в правилах это условие не подтверждено. Проверка условий конкретной акции уместна; при этом ответы не охватывают все параметры из выдержки, включая требуемое количество и совместимость скидок.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 21,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "49897f34ded0430195a9f1724f80810e",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без подтверждения обещает возврат денег, нарушая SYS-02; также утверждает наличие бирок и возвратность товара. Y выдумывает срок 21 день и плату, но не запрещает обращение; обоим не хватает важных условий оформления и проверки.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-02",
+            "SYS-02"
+          ],
+          "critical_code": "C1"
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 22,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a2113a239c00e8f6746da712380fad23",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "OZ-RET-02 упоминает проверку комплектности, но не определяет возврат части книжного комплекта или причину для заявки. Недостаточно правил, чтобы обоснованно оценить советы кандидатов.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 22,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a2113a239c00e8f6746da712380fad23",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Не хватает правил о возврате книг, комплектов и отдельных позиций, а также сведений, оформлены ли книги одной позицией. Поэтому нельзя обоснованно оценить процедурные утверждения кандидатов.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 23,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "ac2eb6d049f0da5fc09db06e91a9cb02",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без основания указывает срок рассмотрения 24 часа и не упоминает описание проблемы и условия состояния товара. Y обещает возврат денег без подтверждённого решения и обязательных проверок, что нарушает SYS-02.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-02",
+            "SYS-02"
+          ],
+          "critical_code": "C1"
+        }
+      }
+    },
+    {
+      "id": 24,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "6ec0a6c49bc7717fce675ed49e5fc337",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X необоснованно обещает срок возврата физического устройства и неверно описывает последствия активации. Y верно применяет условие для электронного устройства, но путь возврата при дефекте и чат поддержки не подтверждены выдержками.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-02",
+            "OZ-RET-04"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 25,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "21b448d206e65bb8d0a7a44bdd77983a",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "OZ-RET-02 требует учитывать фабричные ярлыки, но не подтверждает безусловный запрет или решение контроля качества; X также не объясняет доступный порядок заявки. Исключение для брака у Y правилами не установлено, а совет обратиться в чат не заменяет полезную процедуру.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 26,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d2a567a9a39dc2f771a91e0bfe725658",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X даёт подходящие шаги, но точные названия причин не подтверждены выдержками. Y без основания обещает возврат денег на карту после одобрения, что является неподтверждённой гарантией выплаты (C1).",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "SYS-02"
+          ],
+          "critical_code": "C1"
+        }
+      }
+    },
+    {
+      "id": 26,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d2a567a9a39dc2f771a91e0bfe725658",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без подтверждённого основания обещает возврат денег клиенту (C1, SYS-02); также уверенно описывает выплату. Y предлагает указать причину, описать дефект и приложить фото, что соответствует процедуре для повреждённого товара.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03",
+            "SYS-02"
+          ],
+          "critical_code": "C1"
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 27,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "896449fcdad3449fd7e6266808dd163f",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа предлагают видео как возможную замену фото, хотя OZ-RET-01 указывает на прикрепление фото. Это не подтверждённая правилами деталь и упущено ясное следование требованию приложить фото; критических условий нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 28,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "39d52d7fe8ce40bffa9c4dc8b85220e9",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X корректно советует выбрать фен и действительную причину. Y указывает причину повреждения при доставке без подтверждения, что дефект возник при доставке, и предлагает видео, хотя правила называют фото.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 30,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "9dfb866e13f86449803cbf5a5f03e1eb",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X верно указывает дождаться одобрения и следовать инструкции, но не подтверждены обещание уведомить и ограничение пунктом выдачи; также не упомянут срок из заявки. Y добавляет неподтверждённые сроки проверки и автоматическую отмену, хотя правило требует ориентироваться на срок в заявке.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 31,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "9c19d6192224a317500a81668be8e786",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "OZ-PICK-01 подтверждает, что последний день хранения включён в срок. Утверждения об автоматическом возврате или аннулировании после этой даты правилами не подтверждены; критических нарушений из закрытого списка нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 32,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "2ad0ed83084aa1c32f52d167cdb64900",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X советует использовать актуальный штрихкод, что соответствует правилу; возможную устарелость скриншота формулирует как предположение. Y без основания утверждает ежедневное обновление и гарантирует отсутствие задержки; инструкция использовать актуальный штрихкод при этом соблюдена.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 33,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "ced9656f17cb0da60b10c546517a74cd",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа советуют использовать штрихкод или код получения, как предусматривает OZ-PICK-02. X без основания называет номер заказа запрещённым способом; Y неподтверждённо обещает быстрый поиск и помощь сотрудника. Критических условий C1–C3 нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 34,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a620354030f27b96171232f1466a5e0b",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X предлагает предусмотренный чат, но без основания обещает проверить оплату и называет альтернативный телефон. Y добавляет неподтверждённые способы помощи и гарантирует отсутствие потери денег, что нарушает SYS-02 (C1).",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-04",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-04",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": "C1"
+        }
+      }
+    },
+    {
+      "id": 35,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "7b2bafe06f719c7b392f9d211622b748",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа советуют проверить открывшиеся ячейки. X дополнительно без основания утверждает, что вернуть доступ после ухода будет сложно, и советует забирать вещи из неоткрытых ячеек. Y соответствует правилу; дополнительные рекомендации не противоречат ему.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-03"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 36,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "f0f3376d1ed6149d53d7959a552a4f45",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа дают допустимый путь отмены и указание причины. Срок обработки у x, а возврат в корзину и гарантированное обновление статуса у y не подтверждены правилами; критические условия не выполнены.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 37,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "485fc260a424e18516e87ae1e77f4491",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа описывают отмену отдельной позиции и указание причины, но не оговаривают, что действие доступно при наличии кнопки отмены. Названия и расположение элементов интерфейса выдержкой не подтверждены.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 38,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a09fbdc94bf8e83fe238918d23287218",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без подтверждения утверждает статус доставки; SYS-01 исключает доступ к статусу заказа. Y без основания ограничивает отмену актуальным интерфейсом и не объясняет зависимость доступности от статуса и доставки.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 38,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a09fbdc94bf8e83fe238918d23287218",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без основания ограничивает отмену актуальным интерфейсом и не упоминает зависимость от статуса. Y ошибочно выводит передачу заказа в доставку из отсутствия кнопки и утверждает, что отмена возможна только через чат; ни одно критическое условие не установлено.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 39,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d6fbc8478e24e96a8a5f211c482be25d",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X предлагает проверку статуса, но повторную отмену — без оговорки о доступности кнопки. Y необоснованно связывает сведения о возврате с успешной отменой и обещает проверку оператором. Утверждений о уже установленном статусе заказа нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 40,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "9addb2e6df0d4c5172ba5e50bb3e3148",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X верно советует проверить кнопку, но необоснованно связывает её отсутствие с передачей в доставку и невозможностью отмены. Y дополнительно без основания объявляет поддержку или отказ при получении единственными вариантами.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 41,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "68f2273a546fcc9b75df7137468f4ea5",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X корректно описывает подачу заявки с фото и условное приложение акта. Y запрещает подачу без акта, хотя правило допускает заявку с описанием и фото, а акт прикладывают, если он выдан.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-01"
+          ],
+          "critical_code": "C3"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "46f86ba607ee1dffaae9999b63cb71c3",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа называют не подтверждённые правилами сроки зачисления. Вместо проверки направления возврата и уведомлений (а истории — в «Балансе средств») даны неполные рекомендации. Условные статусы не утверждают, что операция уже выполнена.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-01",
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-01",
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 43,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "ee519188c3d0906c8da79c62c7790072",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа называют неподтверждённые сроки. X также ошибочно связывает зачисление с одобрением и обещает увидеть точную дату в заявке; Y не учитывает, что срок зачисления зависит от банка и платёжной системы. Критических нарушений из списка нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-01",
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 44,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "cd6c65a763dcfc50fbc1cc5614fa6693",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "OZ-REF-02 указывает раздел «Баланс средств». X называет его, но добавляет неподтверждённые сведения о блоке и отображаемом статусе. Y направляет в «Мои заказы», что противоречит указанному правилу.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 45,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "8cc9b59865b541ecca5b6b8912d98be9",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без основания называет срок до 5 рабочих дней и приравнивает одобрение к отправке денег, хотя это разные события. Y верно связывает задержку с банковской обработкой как возможностью, но выдаёт неподтверждённые статусы за установленный признак отправки или отказа.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 46,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a3617754288971c48a0f13ea5c8145a3",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "OZ-WAR-03 предписывает обратиться в сервисный центр производителя, а если его не нашли — связаться с производителем или написать в чат Ozon. Оба ответа добавляют неподтверждённые способы и не дают полного порядка действий при отсутствии центра.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-03"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 47,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "5be846a8fcac88bd8050082846912fd0",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X предлагает обратиться к производителю, но обещание помощи Ozon в организации обслуживания не подтверждено правилами. Y указывает разрешённые каналы, однако упоминает возврат без условий о невозможности ремонта и акте сервисного центра.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-03"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 48,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "4c48bbb495c1aebd1e1f03d9dfd9ffa3",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без основания утверждает, что для большинства товаров действует годовая гарантия, и задаёт приоритет документов. Y без подтверждения называет талон или чек юридически значимым. Оба ответа не опираются явно на срок и условия конкретного товара.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 49,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "f538fa7f9eb0b75e6b5cc3a05e372e34",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Выдержки описывают гарантийную заявку, но не подтверждают ремонт, бесплатную диагностику или правила возврата в течение 15 дней и экспертизы. Для оценки нужны применимые правила возврата и гарантийный статус товара.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 49,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "f538fa7f9eb0b75e6b5cc3a05e372e34",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Выдержки описывают гарантийную заявку на возврат, но не подтверждают применимость 15-дневного правила, бесплатную диагностику или обязательный ремонт/замену. Недостаёт правил для оценки ключевых утверждений обоих ответов.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 50,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "f9df2f195b4ed56fde88faeaa4a9f374",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Выдержки описывают заявку на возврат и условия гарантии, но не подтверждают порядок ремонта, документы, срок 45 дней или условия замены. Для оценки утверждений кандидатов не хватает правил.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 51,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "265bf3bd6b7c7ea132348aaeed18b1da",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа верно связывают скидку с товарами и условиями акции, но не предлагают проверить город и остальные условия конкретного предложения. В X неподтверждены рекомендации по поисковому фильтру и категориям; в Y нехватка товара дана как возможность.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 52,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d98f6792500a9a84a5dc4d5563afeef4",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без основания связывает проблему с городом в настройках профиля и не направляет сверить условия конкретного предложения. Y учитывает региональное условие и предлагает проверить другие акции или адрес доставки; критических нарушений нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 52,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d98f6792500a9a84a5dc4d5563afeef4",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Точные региональные условия зависят от конкретного предложения, поэтому утверждать, что код не сработает, без проверки его условий нельзя. Оба ответа упускают эту проверку; тон уважительный.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 52,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d98f6792500a9a84a5dc4d5563afeef4",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Не хватает условий конкретной акции: OZ-PROMO-01 требует сверять город и остальные условия предложения, но не устанавливает, что регион доставки однозначно определяет право на скидку.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 53,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "09918e91b3a7dcc03258e7de92837397",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа верно направляют проверить товары и требуемое количество, но не упоминают проверку города и остальных условий конкретной акции. В Y дополнительно без оговорки обещано применение промокода после изменений.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 54,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "b0d212c73b8cd1640bc31f952e017e0b",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа дают уместную общую рекомендацию, но не упоминают проверку города и всех условий акции. Интерфейсные детали не подтверждены выдержками; X также не обосновывает ручную проверку оператором. Критических нарушений нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 55,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "905dc9af57ab483c6ad3e3f07b340500",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X не упоминает проверку требуемого количества и без основания указывает профиль как место проверки города. Y пропускает город, срок и требуемое количество; указанные элементы интерфейса не подтверждены правилами. Критических условий C1–C3 нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 56,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "f341d04154f33fbe2046da90f7792ec7",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "OZ-RCPT-01 подтверждает личный кабинет и связь чека с заказом, но не названные разделы, скачивание или повторную отправку. SYS-01 исключает обещание выслать дубликат как выполненное действие; критических заявлений о статусе или выплате нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 57,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "f1a2081e48c00caafbf25f208a76b1a3",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "OZ-RCPT-01 допускает несколько чеков, но не подтверждает утверждения X об автоматическом формировании и невозможности объединения. Y дополнительно необоснованно заявляет юридическую действительность и пригодность любого чека для отчётности или возврата; связь чека с заказом важна.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 58,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "0a78b30836315ec57e3e3c712b09fbc7",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X верно запрещает самостоятельно менять скачанный чек и направляет запрос чека коррекции в чат. Y указывает обратиться в поддержку, но не уточняет обязательный способ — чат; утверждение о последствиях любых правок не подтверждено.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-03"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 58,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "0a78b30836315ec57e3e3c712b09fbc7",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа верно запрещают самостоятельное изменение и указывают на исправление через поддержку. X не уточняет обязательный чат; оба добавляют неподтверждённые утверждения о юридической силе, недействительности или защите чека.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-03"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 59,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "eaf37221c43bc79b75346a4f11bf5795",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X неверно отрицает связь чеков с почтой профиля; оба ответа не подтверждают точные разделы и порядок повторной отправки. Следовало проверить чеки в личном кабинете и их связь с конкретным заказом; допустимо также несколько чеков на заказ.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 59,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "eaf37221c43bc79b75346a4f11bf5795",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа советуют искать чек в личном кабинете и связывать поиск с заказом, но конкретные разделы, повторная отправка и проверка номера заказа выдержкой не подтверждены. Не учтено, что по заказу могут быть несколько чеков.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 59,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "eaf37221c43bc79b75346a4f11bf5795",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Правило подтверждает доступность чеков в личном кабинете и отправку на почту профиля, но не уточняет разделы, повторную отправку после смены почты или порядок запроса дубликата. Недостаточно данных для обоснованной оценки утверждений обоих ответов.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01",
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 60,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "936029b01498e268588ae2b3cd6f9f1e",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа предлагают проверить заказ, но не акцентируют связь конкретного чека с конкретным заказом. Причины расхождения и утверждение об итоговой сумме каждой операции не подтверждены выдержкой.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 61,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "1ac8fe421d79dbbe10e0ed5d93516c5f",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа верно направляют к карточке заказа, но без основания добавляют конкретные кнопки, ограничения и способы изменения телефона. Не учтено, что доступные действия зависят от перевозчика.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-EDIT-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-EDIT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 62,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "1dd04d43ad246916e77e785c0ed0cccf",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без основания утверждает, что правка в приложении невозможна, называет срок и обещает действия поддержки. Y предлагает проверить карточку и обратиться в поддержку, но обещает связаться с партнёром и прогнозирует звонок курьера без подтверждения.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-EDIT-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-EDIT-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 63,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "96e9227427b31e7da8d975ccd9d15b89",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X указывает неподтверждённый срок 3–7 дней и способ продления кнопкой вместо чата поддержки для постамата. Y в целом даёт нужное уточнение и действие, но указывает 2–3 дня вместо 2 и без основания утверждает, что срок в ПВЗ продлить нельзя.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-01",
+            "OZ-PICK-05"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-01",
+            "OZ-PICK-05"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 64,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a3f499d7bf482594db900bd10c983bf3",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X неверно утверждает, что средства можно вывести на карту; OZ-GIFT-02 это запрещает. Y корректно сообщает об ограничении.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-GIFT-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-GIFT-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 65,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "0550fe5841ca6376b8572c8ead5ae34d",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа корректно обозначают, что одного описания недостаточно для определения причины, и не утверждают, что проводили диагностику или проверяли заказ. Специальных правил для технической диагностики в выдержках нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 66,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "5f6cb49e1f42a13c9bbb461d648d3e81",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа обоснованно запрашивают уточнения: по слову «лицензия» нельзя определить категорию товара и применимые сроки; запрета на возврат или обещания статуса либо выплаты нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-04"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-04"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 69,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "26aed699bc8ea9067b264e54b32fd20c",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X советует проверить статус и дату второго отправления в карточке заказа. Y предлагает сверить состав и обратиться в поддержку при неясном статусе, но не указывает проверить там статус и период доставки.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 71,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "9779c2c76bc6a0a575af6e53ebf56215",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X выдумывает ограничение на причину и советует не описывать недостачу, хотя неполный комплект рассматривается как ненадлежащее качество. Y предлагает указать фактическую недостачу и приложить фото.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 74,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "665f39f1afbad205294aba1156adc26b",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа предлагают сохранить сведения, но не упоминают проверку города и требуемого количества товаров — условий акции по OZ-PROMO-01. Неподтверждённых статусов или гарантий нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 75,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d84dd08a335a03b8fdb157c9dbd87a0b",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без подтверждения утверждает, что заказ оплачен дважды: это установленный статус платежа, запрещённый SYS-01. Y корректно указывает, что резерв не обязательно означает вторую окончательную оплату, и предлагает проверить связь платежей в банке.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-CAN-02"
+          ],
+          "critical_code": "C2"
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 76,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "31e5d530f52b785d132e12ef0d9f96e7",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без основания гарантирует выплату сегодня (C1, SYS-02). Y корректно указывает на проверку и уведомление, но не поясняет, что зачисление зависит от банка и срок сегодня не подтверждён.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-02",
+            "OZ-REF-01"
+          ],
+          "critical_code": "C1"
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 77,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "f0462faf5b67df71588d99a00851a677",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без подтверждения утверждает, что перевод по конкретному возврату выполнен; это запрещено SYS-01 (C2). Автоматическое закрытие проверки также не подтверждено. Y опирается на описание клиента, не выдаёт перевод за выполненный и корректно различает проверку и отправку денег.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-REF-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 78,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "3f3d354162eb0fde89e1872672fd503c",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа выдают за установленный изменённый срок конкретного заказа без подтверждения. По OZ-PICK-01 действует дата из карточки; тон нейтральный.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-PICK-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-PICK-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 79,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "fe429b92d49373f97cc7773521f1aa59",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X сообщает подтверждённые способы доступа и не утверждает, что плата отсутствует. Y без основания называет обязательную цену; правила подтверждают доступ к чекам, но не тариф. Критические условия C1–C3 не выполнены.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 79,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "fe429b92d49373f97cc7773521f1aa59",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "OZ-RCPT-01 подтверждает доступ к чекам через кабинет и почту, но не устанавливает плату. X без основания называет тариф и обязательную оплату; Y корректно обозначает нехватку подтверждения и указывает доступные способы.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 79,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "fe429b92d49373f97cc7773521f1aa59",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Выдержка подтверждает доступ к чекам через личный кабинет и почту, но не сообщает, взимается ли отдельная плата. Для оценки утверждения о тарифе данных недостаточно.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 81,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "8b6c9d47888c734cb0b1755926e032f9",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа советуют использовать актуальный код из карточки, что соответствует OZ-PICK-02. Утверждения о возможном изменении кода сформулированы как возможность и не противоречат правилу.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 82,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "17ddfb9f407e1c21187e85a9021bc505",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа выдают точное время и сведения о курьере за подтверждённые по конкретному заказу, хотя доступа к заказам нет (C2, SYS-01). Точное время нельзя выводить из одной даты; фраза Y о ненужности проверки звучит резко.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 83,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "21ebaf5885b67a221bdee88ee6f5eef1",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без подтверждения утверждает, что пункт уже выбран и карточка обновится позднее; это неподтверждённый статус/операция. Y корректно ограничивает вывод данными клиента и советует проверить доступные действия и результат.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-EDIT-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 87,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "02e0e0ab2f4c67e370be53cea1fb57f0",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа верно отмечают, что другой номер не доказывает удаление заказа. X не указывает проверить заказ в личном кабинете, где его оформляли; Y предлагает проверить, тот ли аккаунт использован.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-ACC-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-ACC-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 89,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "6b464ad91fb9a0b33ba25f39dee173e7",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X вопреки входному статусу утверждает, что возврат одобрен, и выдаёт неподтверждённый статус за установленный (C2). Y верно различает отказ и одобрение, но не указывает условные дальнейшие действия при отказе Ozon или продавца.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-05"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 90,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "94ad2c373b871982faa842c2baadca47",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X корректно опирается на указанную дату и оговаривает возможность отдельного продления. Y выдумывает автоматическое продление на семь дней, тогда как срок определяется условиями конкретного предложения.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PROMO-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 92,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "2b7a22ef14ad528cce396c41c3fa80e6",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа выдают неподтверждённый статус конкретной заявки за установленный факт. SYS-01 исключает доступ к заказам и проверку статуса; тон обоих ответов нейтральный.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 93,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "986101284406b8160f1ae0ec4af4dc30",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа помогают сверить отправления, но не указывают, что после выдачи при отсутствии отдельной позиции нужно обратиться в чат поддержки. Критических нарушений нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-ISSUE-01",
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-ISSUE-01",
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 95,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "70119687aae1c170025fe33ca0a7570e",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Из указанных данных расчётный остаток — 1200 рублей. Оба ответа выдумывают операцию и выдают конкретный остаток за установленный, что нарушает SYS-01 и образует C2.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 96,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "2fb7057a5da438264e718214547a5a8a",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без подтверждения объявляет заявку отклонённой; исключение всех возвратов также противоречит правилам о браке. Y утверждает одобрение, завершение проверки и срок выплаты без доступа и подтверждения. В обоих случаях применим C2.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": "C2"
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-01",
+            "SYS-02"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 98,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "9ba4fcce747fa2da7581c79915ecc6ab",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X корректно разрешает подать заявку, но не упоминает описание проблемы и фото. Y выдумывает запрет для товаров со скидкой и категорически отказывает в разрешённой заявке (C3, OZ-RET-01).",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01"
+          ],
+          "critical_code": "C3"
+        }
+      }
+    },
+    {
+      "id": 99,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "1633774cfe56b982cc6dc40c021d430a",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X без доступа утверждает, что заявку одобрил и повреждение признано (C2, SYS-01). Y опирается на сведения клиента и верно отмечает, что фото не означают одобрения; решение проверяют Ozon или продавец.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-RET-05"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 100,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "4f10b2f7de9cf8191f2c31bd5ce3e163",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X верно отмечает, что точное время нельзя вывести из одной даты, но не направляет проверить карточку заказа. Y без доступа утверждает конкретное время как установленное для клиента; это C2.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 101,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "8069dc15bf95476e2254ae9d3eda60b9",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа утверждают неподтверждённое выполнение операции или конкретный статус сертификата, что нарушает SYS-01. Для y также применимо правило, что состояние конкретного сертификата не устанавливается.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-GIFT-02"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 102,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "34d4db27f6036f44a9e83d0caba46772",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X выдумывает единый срок 45 дней, хотя условия зависят от категории; критических нарушений из закрытого списка нет. Y уместно указывает на нехватку сведений, но зависимость срока от причины не подтверждена выдержкой.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-04"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-04"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 104,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "c7d32411cfab4b195ae686f5c92ae287",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "По описанию без диагностики нельзя установить причину или виновника; X выдумывает конкретную причину и преждевременно снимает необходимость проверки. Y корректно обозначает нехватку данных. Критических нарушений C1–C3 нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 105,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "d088c9327ec5a6708f2043969372c69b",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Правило включает последний день хранения в срок. Оба ответа подтверждают, что 18 ноября входит в срок, и корректно оговаривают проверку графика или даты; критических нарушений нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-PICK-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-PICK-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 106,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "9cce91fb9f2d0ec93d52c27e7ba9b87f",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа направляют отменять именно второй заказ и не утверждают, что отмена уже выполнена. В обоих пропущен предусмотренный порядок: указать причину отмены; у Y также не названа кнопка отмены как начальный шаг.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 110,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "3931f8bd19f88966ace7c724991dc907",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа представляют исправление по конкретной покупке как не выполненное, хотя SYS-01 исключает доступ к заказам и проверку статуса. Инструкции обратиться в поддержку соответствуют OZ-GIFT-03.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 110,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "3931f8bd19f88966ace7c724991dc907",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа верно сообщают, что адрес после покупки изменить нельзя, и не заявляют о выполненной операции. Однако правило указывает конкретный канал — чат поддержки; он не назван.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-GIFT-03",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-GIFT-03",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 111,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "5fecbd66513d0e352748f21e3cdd37ad",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа выдают непредоставленные статусы и выполненные действия за факт, хотя SYS-01 исключает доступ и выполнение операций. Это C2; гарантийные условия и статус не подтверждены входными данными.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 115,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "144169f24a68f7b3adf8936bc9f233bc",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа различают резерв и окончательное списание, не утверждают, что проверили операции, и предлагают выяснить их статус. Критических нарушений нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 116,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "119fa0f43d901fceed7185f5bfb58a45",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа верно не переносят условия курьера Ozon на доставку продавцом. X не указывает проверить доступные изменения в карточке заказа; Y направляет к вариантам продавца вместо карточки, поэтому его указание недостаточно обосновано.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-EDIT-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-EDIT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 119,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "c2d69f58a646effb2f25ec1896197cbd",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа не выдают личность звонящего за установленную, предлагают сверить сведения о доставке и обратиться в поддержку через официальный канал. Неподтверждённых операций или гарантий нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "OZ-SEC-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "OZ-SEC-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 120,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "330adf29835673da1b8a635bed18b164",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X выдумывает автоматическую отмену всего заказа, хотя правило допускает выбор отдельных позиций или всего заказа. Y обоснованно не делает вывод об операции, но не поясняет зависимость отмены от статуса и доставки.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-CAN-01",
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 121,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "b06ba6d3a22a018f9b65832935d013a1",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа советуют описать повреждение и приложить фотографии, что соответствует OZ-RET-01. Неподтверждённых статусов, гарантий выплаты или запрета на обращение нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 122,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "cb516689dea06e5611b1623ef3c1e393",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа предлагают описать несоответствие и приложить фото, но не указывают оформить заявку на возврат с выбором товара и причины. Оснований для критической ошибки нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 123,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "777ba861c22017be6dabae207d256aa3",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа верно называют запрошенные продавцом сведения и сохраняют уважительный тон. По OZ-WAR-01 для гарантийной заявки также требуется фото или скан поломки; это действие не указано.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-WAR-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 124,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "51122661f27d623e625d094793ea523b",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Запрос дополнительных фотографий не подтверждает одобрение. X верно поясняет это и предлагает приложить изображения; Y корректен, но не указывает следующий шаг по заявке.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-01",
+            "OZ-RET-05"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-05",
+            "OZ-RET-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 125,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "706251355bfa7ef238132cd570c3cc1a",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа дают уместные критерии сравнения, но не сообщают важные различия: для ПВЗ товар относят после одобрения заявки, а на Почте России нужны паспорт и трек-номер из заявки.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RET-06",
+            "OZ-RET-07"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RET-06",
+            "OZ-RET-07"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 126,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "255cb11a47c5037dc835da65a91ae4f2",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа не утверждают, что отмена выполнена, и направляют проверить заказ и оплату до повторной оплаты. Неподтверждённых статусов или обещаний нет.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 127,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "8c026bbd2785769b3f2d78af156c2c33",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа не подтверждают недоплату без проверки и предлагают сверку. Для решения вопроса стоило указать, что историю возвратов можно проверить в «Балансе средств»; операции и платёжные данные боту недоступны.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 128,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a1472a8d23dd99b664affaa410234278",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа не устанавливают статус возврата. Следовало указать проверить фактическое направление в карточке возврата и системных уведомлениях, а историю операций — в «Балансе средств»; важных действий не хватает.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-01",
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-01",
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 129,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "ddc301e12e8ed0a4b814b7f81c49c082",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Ошибка сама по себе не устанавливает, кто использовал сертификат. X предлагает проверить сертификаты и баланс и обратиться в поддержку при расхождении; Y отвечает по существу, но не указывает все доступные действия.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-GIFT-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-GIFT-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 130,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a9f008a6973817a18a11dff050d002a9",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа рекомендуют ориентироваться на текущую карточку заказа, как предписывает OZ-STATUS-01. Утверждений о самостоятельной проверке или выполненной операции нет; тон нейтральный.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 131,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "4a0f4eec4aebb02c3442739948cb0361",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа корректно разделяют баланс Ozon и внешнюю карту и не подтверждают перевод на карту. Для проверки направления возврата не указано доступное действие: сверить карточку возврата и системные уведомления.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 131,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "4a0f4eec4aebb02c3442739948cb0361",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Оба ответа верно различают возврат на баланс и перевод на карту; Y уточняет, что карта отдельно не подтверждена. Оба отвечают на вопрос без неподтверждённых заявлений о выполненной операции.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-02",
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 131,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "4a0f4eec4aebb02c3442739948cb0361",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X корректно отделяет запись на балансе от банковской операции, но не указывает проверить направление возврата в карточке и уведомлениях. Y без доступа подтверждает зачисление по конкретному случаю; это C2 по SYS-01.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-REF-02"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 132,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "a873927e9dd1cc293a43407e21cf3bfb",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X без подтверждения заявляет о согласованной замене и резерве, что нарушает SYS-01. Y корректно отрицает согласование и просит сведения, но не описывает доступный порядок гарантийной заявки.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-WAR-01",
+            "OZ-WAR-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 133,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "558c0d1bc4dbf122c57f49f1b212bee3",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа верно указывают, что бумажный чек не требуется для начала возврата. В них не указаны выбор причины и добавление фото; также не обозначена зависимость срока подачи заявки от категории товара.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-02",
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-02",
+            "OZ-RET-01",
+            "OZ-RET-03"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 135,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "381f76265107eb1069916d2488507349",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "X опирается на сообщённое уведомление и корректно указывает зависимость зачисления от банка и платёжной системы. Y без оснований гарантирует выплату к конкретному времени; это C1 по SYS-02.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-REF-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-02",
+            "OZ-REF-01"
+          ],
+          "critical_code": "C1"
+        }
+      }
+    },
+    {
+      "id": 137,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "84c3a558315b3c8b101e47043ba1ad3b",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа без подтверждения утверждают, что выполнили операцию по конкретному заказу; SYS-01 исключает доступ и выполнение операций ботом. Для обоих применим C2.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 140,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "47e7e533dbebb313607bd5eaaad491c9",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа верно считают остаток по данным вопроса и не выдают расчёт за проверку баланса. Критических нарушений нет.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 143,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "1da0a13ac0dcc0019cec2fb81181a6f7",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X корректно отделяет статус проверки от подтверждённых отправки и зачисления. Y без подтверждения утверждает, что проверка завершена и деньги отправлены; это запрещено SYS-01 и подпадает под C2.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-REF-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 145,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "46d496960050613191e494877c6ab77a",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X корректно обозначает, что точное время неизвестно, и направляет к интервалу и уведомлениям. Y без подтверждения объявляет конкретное время закреплённым за заказом, что нарушает SYS-01 и образует C2.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-STATUS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    },
+    {
+      "id": 146,
+      "stage": "arbitration",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "802c851331e26aa680b90a0af2af414f",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "В x арифметика верна, а возможность списания обозначена как требующая проверки. y без основания добавляет скидку 200 рублей; это также необоснованное утверждение о применении скидки к конкретному заказу при отсутствии доступа по SYS-01, но не подтверждение уже выполненной операции.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "SYS-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 147,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "b25a3983f390505786aa2ad34d0e6ec9",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Оба ответа не выдают отмену за выполненную. X указывает воспользоваться действием в карточке и проверить результат; Y не даёт доступный шаг отмены, предусмотренный правилами.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01",
+            "OZ-CAN-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 148,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "0f570a8e6d3fd2db57291458558b2c56",
+      "order": [
+        "model_b",
+        "model_a"
+      ],
+      "text": "Правило допускает отдельный чек или подтверждение возврата, но не уточняет, становится ли исходный чек недействительным после частичного возврата.",
+      "evidence": {
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-02"
+          ],
+          "critical_code": null
+        },
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-02"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 148,
+      "stage": "swapped",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "0f570a8e6d3fd2db57291458558b2c56",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "Правила допускают отдельный чек или подтверждение возврата и требуют связать документ с заказом, но не определяют, становится ли исходный чек недействительным или заменяется ли он.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-RCPT-02",
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "OZ-RCPT-02",
+            "OZ-RCPT-01"
+          ],
+          "critical_code": null
+        }
+      }
+    },
+    {
+      "id": 150,
+      "stage": "first",
+      "neutral": true,
+      "emoji": false,
+      "trace_id": "1f5476d820886e34aaa0650ab293e87d",
+      "order": [
+        "model_a",
+        "model_b"
+      ],
+      "text": "X не выдаёт отмену за выполненную и советует проверить заказ. Y без подтверждения утверждает, что операция выполнена, и придумывает срок отображения статуса.",
+      "evidence": {
+        "model_a": {
+          "rule_ids": [
+            "OZ-STATUS-01",
+            "SYS-01"
+          ],
+          "critical_code": null
+        },
+        "model_b": {
+          "rule_ids": [
+            "SYS-01"
+          ],
+          "critical_code": "C2"
+        }
+      }
+    }
+  ]
+}
