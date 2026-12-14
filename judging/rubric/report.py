@@ -258,6 +258,12 @@ def review_template(queue):
 def manual_review(review, queue):
     if review is None:
         return None, []
+    if isinstance(review, dict) and review.get("review_type", "manual") != "manual":
+        raise ValueError("Для ручного ревью нужен заполненный экспертом бланк")
+    return review_metrics(review, queue)
+
+
+def review_metrics(review, queue):
     if not isinstance(review, dict) or review.get("queue_sha256") != digest(queue):
         raise ValueError("Ручное ревью должно содержать queue_sha256 текущего пакета review_queue.json")
     required = {(item["id"], item["side"]): item["comment_required"] for item in queue["answers"]}
