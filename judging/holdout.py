@@ -96,16 +96,27 @@ def reconcile(folder, freeze=False):
         print("Сторон с расхождениями:", len(conflicts))
         return
     agreed = first | read_form(target, header, conflicts)
+    save_frozen(folder, cases, judge, dict(zip(EXPERTS, (first, second))), agreed)
+
+
+def team_scores(folder, cases, judge):
+    return read_form(folder / "team.csv", FIELDS, list(forms(cases, judge, "expert_1")))
+
+
+def save_frozen(folder, cases, judge, individual, agreed):
     pairs = []
     for case in cases:
         if case["type"] == "вне_домена":
             continue
         annotations = case["human_annotations"]
-        for name, data in zip((*EXPERTS, "consensus"), (first, second, agreed)):
+        for name, data in {**individual, "consensus": agreed}.items():
             scores = {s: data[case["id"], s] for s in SIDES}
             annotations[name] = {"scores": scores, "winner": select_winner(scores)}
         judge.gold_for(case)
-        pairs.append(tuple(annotations[e]["winner"] for e in EXPERTS))
+        if individual:
+            pairs.append(tuple(annotations[e]["winner"] for e in EXPERTS))
+        else:
+            annotations["protocol"] = "team_consensus"
     output = folder / "frozen.jsonl"
     checksum = folder / "frozen.sha256"
     if output.exists() or checksum.exists():
@@ -115,7 +126,7 @@ def reconcile(folder, freeze=False):
         file.write(data)
     with checksum.open("x") as file:
         file.write(digest(data) + "  frozen.jsonl\n")
-    print("SHA-256", digest(data), "κ экспертов", winner_metrics(pairs)[2])
+    print("SHA-256", digest(data), "κ экспертов", winner_metrics(pairs)[2] if pairs else "N/A")
 
 
 def frozen_source(folder):
@@ -126,11 +137,20 @@ def frozen_source(folder):
     cases = load_cases(source, IDS, rubric=True)
     if len(source.splitlines()) != len(cases):
         raise ValueError("Изменился размер holdout")
+    team = any(c["human_annotations"].get("protocol") == "team_consensus" for c in cases)
+    agreed = team_scores(folder, original, judge) if team else {}
     for case, base in zip(cases, original):
         if {**case, "human_annotations": {}} != base:
             raise ValueError("Изменены входные поля holdout")
         if case["type"] != "вне_домена":
             gold = judge.gold_for(case)
+            if team:
+                annotations = case["human_annotations"]
+                if (set(annotations) != {"consensus", "protocol"}
+                        or annotations["protocol"] != "team_consensus"
+                        or gold["scores"] != {s: agreed[case["id"], s] for s in SIDES}):
+                    raise ValueError("Разметка расходится с team.csv")
+                continue
             if not all(gold[e] in (*SIDES, "tie") for e in EXPERTS):
                 raise ValueError("Отсутствуют оценки экспертов")
             for expert in EXPERTS:
@@ -140,7 +160,7 @@ def frozen_source(folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("forms", "merge", "freeze", "check"))
+    parser.add_argument("action", choices=("forms", "merge", "freeze", "freeze-team", "check"))
     parser.add_argument("--folder", type=Path, default=FOLDER)
     args = parser.parse_args()
     try:
@@ -148,6 +168,8 @@ def main():
         if args.action == "forms":
             for expert in EXPERTS:
                 write_form(args.folder / f"{expert}.csv", FIELDS, [v for _, v in forms(cases, judge, expert)])
+        elif args.action == "freeze-team":
+            save_frozen(args.folder, cases, judge, {}, team_scores(args.folder, cases, judge))
         elif args.action == "check":
             print("SHA-256", digest(frozen_source(args.folder)))
         else:

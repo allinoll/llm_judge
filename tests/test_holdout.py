@@ -58,6 +58,22 @@ class HoldoutTest(unittest.TestCase):
             csv.writer(file, delimiter=";").writerows([header, *rows])
         return rows
 
+    def test_team_consensus(self):
+        shutil.copyfile(self.folder / "expert_1.csv", self.folder / "team.csv")
+        self.fill("team")
+        cases, judge = holdout.inputs(self.folder)
+        scores = holdout.team_scores(self.folder, cases, judge)
+        holdout.save_frozen(self.folder, cases, judge, {}, scores)
+        frozen = holdout.frozen_source(self.folder)
+        domain = [json.loads(line) for line in frozen.splitlines()][:27]
+        for case in domain:
+            self.assertEqual(set(case["human_annotations"]), {"consensus", "protocol"})
+            self.assertIsNone(judge.gold_for(case)["expert_1"])
+        path = self.folder / "team.csv"
+        path.write_bytes(path.read_bytes().replace(b";2;2;2;-;", b";1;2;2;-;", 1))
+        with self.assertRaisesRegex(ValueError, "team.csv"):
+            holdout.frozen_source(self.folder)
+
     def test_series(self):
         first = self.fill("expert_1")
         second = self.fill("expert_2")

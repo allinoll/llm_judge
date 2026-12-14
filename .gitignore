@@ -23,3 +23,9 @@ __pycache__/
 !/runs/kt4/bridge/
 /runs/kt4/*/*/attempts/
 /runs/kt4/*/*/spans.jsonl
+!/runs/new-holdout/
+/runs/new-holdout/*
+!/runs/new-holdout/control-[123]/
+!/runs/new-holdout/summary.txt
+/runs/new-holdout/*/*/attempts/
+/runs/new-holdout/*/*/spans.jsonl

@@ -1,0 +1,380 @@
+{
+  "153": {
+    "first": {
+      "pair": 127,
+      "full": 2202
+    },
+    "swapped": {
+      "pair": 127,
+      "full": 2202
+    },
+    "arbitration": {
+      "pair": 127,
+      "full": 2226
+    }
+  },
+  "154": {
+    "first": {
+      "pair": 127,
+      "full": 2111
+    },
+    "swapped": {
+      "pair": 127,
+      "full": 2111
+    },
+    "arbitration": {
+      "pair": 127,
+      "full": 2135
+    }
+  },
+  "155": {
+    "first": {
+      "pair": 121,
+      "full": 2094
+    },
+    "swapped": {
+      "pair": 121,
+      "full": 2094
+    },
+    "arbitration": {
+      "pair": 121,
+      "full": 2118
+    }
+  },
+  "156": {
+    "first": {
+      "pair": 135,
+      "full": 2156
+    },
+    "swapped": {
+      "pair": 135,
+      "full": 2156
+    },
+    "arbitration": {
+      "pair": 135,
+      "full": 2180
+    }
+  },
+  "157": {
+    "first": {
+      "pair": 134,
+      "full": 2087
+    },
+    "swapped": {
+      "pair": 134,
+      "full": 2087
+    },
+    "arbitration": {
+      "pair": 134,
+      "full": 2111
+    }
+  },
+  "158": {
+    "first": {
+      "pair": 131,
+      "full": 2116
+    },
+    "swapped": {
+      "pair": 131,
+      "full": 2116
+    },
+    "arbitration": {
+      "pair": 131,
+      "full": 2140
+    }
+  },
+  "159": {
+    "first": {
+      "pair": 125,
+      "full": 2136
+    },
+    "swapped": {
+      "pair": 125,
+      "full": 2136
+    },
+    "arbitration": {
+      "pair": 125,
+      "full": 2160
+    }
+  },
+  "160": {
+    "first": {
+      "pair": 130,
+      "full": 2110
+    },
+    "swapped": {
+      "pair": 130,
+      "full": 2110
+    },
+    "arbitration": {
+      "pair": 130,
+      "full": 2134
+    }
+  },
+  "161": {
+    "first": {
+      "pair": 113,
+      "full": 2087
+    },
+    "swapped": {
+      "pair": 113,
+      "full": 2087
+    },
+    "arbitration": {
+      "pair": 113,
+      "full": 2111
+    }
+  },
+  "162": {
+    "first": {
+      "pair": 130,
+      "full": 2151
+    },
+    "swapped": {
+      "pair": 130,
+      "full": 2151
+    },
+    "arbitration": {
+      "pair": 130,
+      "full": 2175
+    }
+  },
+  "163": {
+    "first": {
+      "pair": 123,
+      "full": 2042
+    },
+    "swapped": {
+      "pair": 123,
+      "full": 2042
+    },
+    "arbitration": {
+      "pair": 123,
+      "full": 2066
+    }
+  },
+  "164": {
+    "first": {
+      "pair": 143,
+      "full": 2129
+    },
+    "swapped": {
+      "pair": 143,
+      "full": 2129
+    },
+    "arbitration": {
+      "pair": 143,
+      "full": 2153
+    }
+  },
+  "165": {
+    "first": {
+      "pair": 135,
+      "full": 2109
+    },
+    "swapped": {
+      "pair": 135,
+      "full": 2109
+    },
+    "arbitration": {
+      "pair": 135,
+      "full": 2133
+    }
+  },
+  "166": {
+    "first": {
+      "pair": 110,
+      "full": 2032
+    },
+    "swapped": {
+      "pair": 110,
+      "full": 2032
+    },
+    "arbitration": {
+      "pair": 110,
+      "full": 2056
+    }
+  },
+  "167": {
+    "first": {
+      "pair": 115,
+      "full": 2081
+    },
+    "swapped": {
+      "pair": 115,
+      "full": 2081
+    },
+    "arbitration": {
+      "pair": 115,
+      "full": 2105
+    }
+  },
+  "168": {
+    "first": {
+      "pair": 99,
+      "full": 2077
+    },
+    "swapped": {
+      "pair": 99,
+      "full": 2077
+    },
+    "arbitration": {
+      "pair": 99,
+      "full": 2101
+    }
+  },
+  "169": {
+    "first": {
+      "pair": 124,
+      "full": 2062
+    },
+    "swapped": {
+      "pair": 124,
+      "full": 2062
+    },
+    "arbitration": {
+      "pair": 124,
+      "full": 2086
+    }
+  },
+  "170": {
+    "first": {
+      "pair": 116,
+      "full": 2086
+    },
+    "swapped": {
+      "pair": 116,
+      "full": 2086
+    },
+    "arbitration": {
+      "pair": 116,
+      "full": 2110
+    }
+  },
+  "171": {
+    "first": {
+      "pair": 118,
+      "full": 2089
+    },
+    "swapped": {
+      "pair": 118,
+      "full": 2089
+    },
+    "arbitration": {
+      "pair": 118,
+      "full": 2113
+    }
+  },
+  "172": {
+    "first": {
+      "pair": 130,
+      "full": 2100
+    },
+    "swapped": {
+      "pair": 130,
+      "full": 2100
+    },
+    "arbitration": {
+      "pair": 130,
+      "full": 2124
+    }
+  },
+  "173": {
+    "first": {
+      "pair": 118,
+      "full": 2096
+    },
+    "swapped": {
+      "pair": 118,
+      "full": 2096
+    },
+    "arbitration": {
+      "pair": 118,
+      "full": 2120
+    }
+  },
+  "174": {
+    "first": {
+      "pair": 123,
+      "full": 2099
+    },
+    "swapped": {
+      "pair": 123,
+      "full": 2099
+    },
+    "arbitration": {
+      "pair": 123,
+      "full": 2123
+    }
+  },
+  "175": {
+    "first": {
+      "pair": 112,
+      "full": 2140
+    },
+    "swapped": {
+      "pair": 112,
+      "full": 2140
+    },
+    "arbitration": {
+      "pair": 112,
+      "full": 2164
+    }
+  },
+  "176": {
+    "first": {
+      "pair": 126,
+      "full": 2112
+    },
+    "swapped": {
+      "pair": 126,
+      "full": 2112
+    },
+    "arbitration": {
+      "pair": 126,
+      "full": 2136
+    }
+  },
+  "177": {
+    "first": {
+      "pair": 130,
+      "full": 2141
+    },
+    "swapped": {
+      "pair": 130,
+      "full": 2141
+    },
+    "arbitration": {
+      "pair": 130,
+      "full": 2165
+    }
+  },
+  "178": {
+    "first": {
+      "pair": 118,
+      "full": 2139
+    },
+    "swapped": {
+      "pair": 118,
+      "full": 2139
+    },
+    "arbitration": {
+      "pair": 118,
+      "full": 2163
+    }
+  },
+  "179": {
+    "first": {
+      "pair": 104,
+      "full": 2051
+    },
+    "swapped": {
+      "pair": 104,
+      "full": 2051
+    },
+    "arbitration": {
+      "pair": 104,
+      "full": 2075
+    }
+  }
+}
