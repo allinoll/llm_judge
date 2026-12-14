@@ -7,6 +7,7 @@ from pathlib import Path
 from statistics import mean, stdev
 
 from judging.common import ROOT
+from judging.currency import rubles
 from judging.holdout import IDS
 from judging.metrics import paired_winner_intervals, percentile, winner_metrics
 from judging.observations import aggregate, distribution, read_run
@@ -45,8 +46,8 @@ def compare():
             "Арбитраж, пар и попыток",
             len(disputed),
             len(arb),
-            "USD",
-            sum(a.get("cost_usd", 0) for a in arb),
+            "₽",
+            rubles(sum(a.get("cost_usd", 0) for a in arb)),
             "без цены",
             sum("cost_usd" not in a for a in arb),
         )

@@ -22,9 +22,16 @@ from judging.api import (
     stream_chat,
 )
 from judging.baseline.judge import BaselineJudge
-from judging.common import ROOT, digest
+from judging.common import (
+    LEGACY_ARBITRATION_SHA256,
+    ROOT,
+    config_digest,
+    digest,
+    verify_manifest,
+)
 from judging.dataset import load_cases
 from judging.report import publish_report, read_reference
+from judging.retries import attempt_payload, next_kind
 from judging.rubric.judge import RubricJudge
 from judging.rubric.report import read_diagnostics
 from judging.storage import (
@@ -41,10 +48,7 @@ RETRYABLE_CODES = {408, 429, 500, 502, 503, 504}
 PROVIDER_UNAVAILABLE = "PROVIDER_UNAVAILABLE"
 RUN_ERROR_CODES = {"OPENAI_CONFIG_ERROR", "INSUFFICIENT_QUOTA", "HTTP_401", "HTTP_402", "HTTP_403", PROVIDER_UNAVAILABLE}
 BUDGET = {"request_timeout_s": 30, "start_cutoff_s": 840, "response_cutoff_s": 870, "batch_timeout_s": 900}
-MAX_NETWORK_RETRIES = 3
 MAX_CONSECUTIVE_503 = 10
-# The arbitration text used by manifests written before it was versioned separately.
-LEGACY_ARBITRATION_SHA256 = "57b3c29c1fe3707522804a8ed80e9b0936312ffc6d3a221bad265f15a310a8ab"
 
 
 def config_for(args, judge, source, cases, rules):
@@ -106,7 +110,7 @@ def config_for(args, judge, source, cases, rules):
                 reference_winners[label] = winners
         if args.diagnostics_run is not None:
             manifest["diagnostic_reference"] = read_diagnostics(args.diagnostics_run, manifest)
-    manifest["config_sha256"] = digest(manifest)
+    manifest["config_sha256"] = config_digest(manifest)
     if reference_winners:
         # The reference file hash above already identifies these predictions.
         manifest["reference_winners"] = reference_winners
@@ -322,52 +326,34 @@ class Batch:
         attempts = checkpoint["attempts"]
         while True:
             stage_attempts = [attempt for attempt in attempts if attempt["stage"] == stage]
-            last = stage_attempts[-1] if stage_attempts else None
-            # One shared repair slot per stage. Network retries keep the effective
-            # effort of the interrupted attempt, including after a process restart.
-            repairs = {a["kind"] for a in stage_attempts} & {"format_retry", "output_retry"}
-            if last is None:
-                kind = "initial"
-            elif last.get("verdict") is not None:
-                return last["verdict"]
-            else:
-                error = last["error_code"]
-                retries = sum(attempt["kind"] == "network_retry" for attempt in attempts)
-                if last["retryable"] and retries < MAX_NETWORK_RETRIES:
-                    kind = "network_retry"
-                    if "retry_not_before" not in last:
-                        delay = max(last.get("retry_after", 0), 2**retries + random.uniform(0, 0.5))
-                        last["retry_not_before"] = time.time() + delay
-                        await self.write(name, checkpoint)
-                    remaining = max(0, last["retry_not_before"] - time.time())
-                    if remaining:
-                        with step(
-                            self.tracer,
-                            "retry.wait",
-                            retry_of=last["number"],
-                            retry_reason=error,
-                            **{"input.value": remaining},
-                        ) as span:
-                            ready = await self.pause(remaining)
-                            span.set_attribute("output.value", ready)
-                            if not ready:
-                                return None
-                elif (
-                    not repairs
-                    and self.manifest.get("output_retry_effort")
-                    and error == "OUTPUT_LIMIT"
-                    and last.get("finish_reason") == "length"
-                ):
-                    kind = "output_retry"
-                elif error == "PARSING_ERROR" and not repairs:
-                    kind = "format_retry"
-                else:
-                    return {"status": "eval_error", "error_code": error}
+            retries = sum(a["kind"] == "network_retry" for a in attempts)
+            effort = self.manifest.get("output_retry_effort")
+            kind = next_kind(stage_attempts, retries, effort)
+            if kind is None:
+                last = stage_attempts[-1]
+                return last.get("verdict") or {"status": "eval_error", "error_code": last["error_code"]}
+            if kind == "network_retry":
+                last = stage_attempts[-1]
+                if "retry_not_before" not in last:
+                    delay = max(last.get("retry_after", 0), 2**retries + random.uniform(0, 0.5))
+                    last["retry_not_before"] = time.time() + delay
+                    await self.write(name, checkpoint)
+                remaining = max(0, last["retry_not_before"] - time.time())
+                if remaining:
+                    with step(
+                        self.tracer,
+                        "retry.wait",
+                        retry_of=last["number"],
+                        retry_reason=last["error_code"],
+                        **{"input.value": remaining},
+                    ) as span:
+                        ready = await self.pause(remaining)
+                        span.set_attribute("output.value", ready)
+                        if not ready:
+                            return None
             if len(attempts) >= self.judge.max_attempts:
                 return {"status": "eval_error", "error_code": "ATTEMPT_LIMIT"}
-            request = payload
-            if kind == "output_retry" or "output_retry" in repairs:
-                request = {**payload, "reasoning_effort": self.manifest["output_retry_effort"]}
+            request = attempt_payload(payload, stage_attempts, kind, effort)
             attempt = await self.physical(name, checkpoint, request, stage, order, kind, rule_ids)
             if attempt is None or attempt["error_code"] == PROVIDER_UNAVAILABLE:
                 return None
@@ -550,13 +536,12 @@ def resumed_manifest(saved, config):
     expected = {key: value for key, value in config.items() if key != "reference_winners"}
     if saved.get("run_id") == expected["run_id"].split("/")[-1] and "/" in expected["run_id"]:
         expected["run_id"] = saved["run_id"]
-        del expected["config_sha256"]
-        expected["config_sha256"] = digest(expected)
+        expected["config_sha256"] = config_digest(expected)
     if (expected.get("arbitration_prompt_sha256") == LEGACY_ARBITRATION_SHA256
             and "arbitration_prompt_sha256" not in saved and "arbitration_prompt" not in saved):
         for key in ("arbitration_prompt", "arbitration_prompt_sha256", "config_sha256"):
             del expected[key]
-        expected["config_sha256"] = digest(expected)
+        expected["config_sha256"] = config_digest(expected)
     if any(saved.get(key) != value for key, value in expected.items()):
         raise ValueError("Для --resume нужен сохранённый прогон с той же конфигурацией")
     if "reference_winners" in config:
@@ -632,6 +617,7 @@ def report(args):
             raise ValueError("В прогоне нет manifest.json")
         if manifest.get("model") != OpenAIAPI.model or manifest.get("mode") not in {"baseline", "rubric"}:
             raise ValueError("Неизвестная модель или режим сохранённого прогона")
+        verify_manifest(manifest, OpenAIAPI.sampling)
         final = read_json(store, "outcome.json")
         review = json.loads(args.review.read_bytes()) if args.review else None
         async def regenerate():

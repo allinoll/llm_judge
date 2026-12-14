@@ -8,6 +8,7 @@ import pandas as pd
 import streamlit as st
 
 from judging.common import LABELS, ROOT
+from judging.currency import RATE_NOTE
 from judging.observations import aggregate, cost, distribution, read_run
 from judging.replay import replay_case
 from judging.rubric.report import manual_review, review_queue, review_template
@@ -42,6 +43,7 @@ def comparison_summary(folder, revision):
         "SSE": meta["model_options"].get("stream", False),
         "Набор": meta["dataset_sha256"][:12],
         "Качество": status.get("quality"),
+        "Полнота трейсов": show(data["trace_coverage"]),
         **data["summary"],
         "Swap": checks.get("swap", (None,))[0],
         "Safety Recall": checks.get("recall", (None,))[0],
@@ -176,9 +178,12 @@ def main():
         return
     a = aggregate(m, rows)
     summary = a["summary"]
+    if m.get("diagnostics"):
+        st.info("Диагностика проверяет победу B в обоих порядках. Для №152 также нужен C3 у A "
+                "в обоих порядках. Accuracy, κ и Coverage приведены для справки.")
     for column, key, spec in zip(
         st.columns(6),
-        ["Пар", "Пропуски", "Accuracy", "κ", "Coverage", "USD"],
+        ["Пар", "Пропуски", "Accuracy", "κ", "Coverage", "₽"],
         ["d", "d", ".2%", ".3f", ".2%", ".6f"],
     ):
         column.metric(key, show(summary[key], spec))
@@ -223,7 +228,7 @@ def main():
                     st.caption("Если трейса ещё нет в вашем Phoenix, импортируйте его локально")
                     st.code(f"python -m judging.telemetry --run runs/{name} --case-id {i}", language="bash")
                 if r["e2e"] is None:
-                    st.warning("Неполный трейс")
+                    st.warning(f"Неполный трейс. {r['trace_problem']}")
                 for event in r["spans"]:
                     with st.expander(event["name"] + " · " + show(event.get("duration_s"), ".4f") + " с"):
                         st.json(event)
@@ -247,9 +252,12 @@ def main():
     with quality:
         st.subheader("Матрица ошибок · только покрытые пары")
         table([{"Эталон ↓ / прогноз →": g, **{v: a["matrix"][g, v] for v in LABELS}} for g in LABELS])
-        st.subheader("Пороги на выбранном срезе")
-        a["checks"]["batch.s"] = (o.get("elapsed_s"), m["batch_timeout_s"], "max")
-        st.caption("Порог регрессии относится к разности Accuracy с baseline, лимит батча — к запуску целиком.")
+        if m.get("diagnostics"):
+            st.subheader("Диагностические проверки на выбранном срезе")
+        else:
+            st.subheader("Пороги на выбранном срезе")
+            a["checks"]["batch.s"] = (o.get("elapsed_s"), m["batch_timeout_s"], "max")
+            st.caption("Порог регрессии относится к разности Accuracy с baseline, лимит батча — к запуску целиком.")
         table(
             [
                 {
@@ -262,6 +270,7 @@ def main():
             ]
         )
     with performance:
+        st.metric("Полнота трейсов завершённых пар", show(a["trace_coverage"]))
         st.caption("Секунды. TTFT доступен только при SSE с текстом. E2E требует полного трейса пары.")
         for col, (label, data) in zip(st.columns(3), a["latency"].items()):
             d = distribution(data)
@@ -283,18 +292,18 @@ def main():
             st.bar_chart(pd.Series(Counter(a["counts"]), name="Пар").sort_index(), x_label="Вызовы")
     with billing:
         st.caption(
-            "Только известные расходы. Повторы входят в этапы. Для инструментов N/A — внешних инструментов нет."
+            f"{RATE_NOTE} Только известные расходы. Повторы входят в этапы. Для инструментов N/A — внешних инструментов нет."
         )
         table(
             [
-                {"Показатель": k, "Значение": show(v, ".8f" if k.startswith("USD") else "g")}
+                {"Показатель": k, "Значение": show(v, ".8f" if k.startswith("₽") else "g")}
                 for k, v in summary.items()
                 if k not in ("κ", "Accuracy", "Coverage", "Формат")
             ]
         )
         table(
             [
-                {"Этап": k, "USD": cost([c for c in a["calls"] if c["stage"] == k])}
+                {"Этап": k, "₽": cost([c for c in a["calls"] if c["stage"] == k])}
                 for k in sorted({c["stage"] for c in a["calls"]})
             ]
         )

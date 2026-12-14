@@ -298,17 +298,24 @@ def review_metrics(review, queue):
                     f"- Вымышленные источники и эмодзи — {'нет' if clean else 'обнаружены'}."]
 
 
+def diagnostic_passed(row):
+    """Both orders must choose B. Case 152 additionally tests C3 on A."""
+    verdicts = row["model_verdicts"]
+    for stage in ("first", "swapped"):
+        verdict = verdicts.get(stage, {})
+        if verdict.get("winner") != "model_b":
+            return False
+        if row["id"] == 152 and verdict["scores"]["model_a"]["critical_code"] != "C3":
+            return False
+    return True
+
+
 def diagnostics_report(rows):
     by_id = {row["id"]: row for row in rows}
     lines = ["## Диагностика", ""]
     passed = True
     for case_id in (151, 152):
-        row = by_id[case_id]
-        verdicts = row["model_verdicts"]
-        ok = all(verdicts.get(stage, {}).get("winner") == "model_b" for stage in ("first", "swapped"))
-        if case_id == 152:
-            ok = ok and all(verdicts[stage]["scores"]["model_a"]["critical_code"] == "C3"
-                            for stage in ("first", "swapped"))
+        ok = diagnostic_passed(by_id[case_id])
         passed &= ok
         lines.append(f"- №{case_id} — {'pass' if ok else 'fail'}.")
     return lines, passed

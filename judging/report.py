@@ -6,6 +6,7 @@ import sys
 import time
 
 from judging.common import LABELS, SIDES, digest
+from judging.currency import RATE_NOTE, rubles
 from judging.metrics import (
     MIN_COVERAGE,
     format_value,
@@ -124,7 +125,7 @@ def render_report(rows, attempts, manifest, elapsed, completion, review):
     domain = [row for row in rows if row["status"] != "skipped"]
     skipped = len(rows) - len(domain)
     latencies = sorted(attempt.get("http_latency_s", attempt["latency_s"]) for attempt in attempts if "latency_s" in attempt)
-    currency = "$"
+    currency = "₽"
     costs = [attempt["cost_usd"] for attempt in attempts if "cost_usd" in attempt]
     unknown = len(attempts) - len(costs)
     responses = [a for a in attempts if a.get("model_response", a.get("http_status") == 200)]
@@ -146,7 +147,7 @@ def render_report(rows, attempts, manifest, elapsed, completion, review):
         (f"- P50 / P95 HTTP — {format_value(percentile(latencies, .50), '.3f')} / "
          f"{format_value(percentile(latencies, .95), '.3f')} с."),
         f"- Время батча — {format_value(elapsed, '.2f')} с.",
-        (f"- Известный расход — {format_value(sum(costs) if costs else None, '.6f')} {currency}. "
+        (f"- Известный расход — {format_value(rubles(sum(costs)) if costs else None, '.6f')} {currency}. "
          f"Попыток с неизвестным расходом — {unknown}."),
     ]
     if manifest.get("output_retry_effort"):
@@ -158,7 +159,7 @@ def render_report(rows, attempts, manifest, elapsed, completion, review):
         ]
     if upstream:
         lines.append(f"- Маршрут провайдера — {', '.join(upstream)}.")
-    lines.append("- Расход в USD рассчитан по usage и ставкам манифеста.")
+    lines.append(f"- Расход рассчитан по usage и ставкам манифеста. {RATE_NOTE}")
     output_limit = manifest["model_options"]["max_completion_tokens"]
     input_limit = manifest["input_token_limit"]
     if mode != "baseline":
@@ -168,7 +169,7 @@ def render_report(rows, attempts, manifest, elapsed, completion, review):
     lines.extend([
         f"- Лимит выхода с учётом рассуждений — {output_limit} токенов.",
         f"- Лимит полного входа — {input_limit} токенов.",
-        f"- Верхняя оценка по сохранённому тарифу — {sum(costs) + unknown * maximum:.6f} {currency}.",
+        f"- Верхняя оценка по сохранённому тарифу — {rubles(sum(costs) + unknown * maximum):.6f} {currency}.",
     ])
     lines.append("")
     winner_lines, stats = winner_report(domain, manifest)
@@ -246,8 +247,9 @@ async def publish_report(store, local, manifest, *, final=None, forced_incomplet
     running = final is None and not forced_incomplete and "started_at" in manifest
     elapsed = (final or {}).get("elapsed_s", manifest.get("elapsed_s"))
     completion = "incomplete" if forced_incomplete or any(row["status"] is None for row in rows) else "complete"
-    if final is not None:
-        completion = final["completion"]
+    # A saved failure is binding, but a saved success cannot replace a missing result.
+    if final is not None and final["completion"] != "complete":
+        completion = "incomplete"
     if "started_at" in manifest and final is None:
         elapsed = max(0, time.time() - manifest["started_at"])
         if elapsed >= manifest["batch_timeout_s"]:

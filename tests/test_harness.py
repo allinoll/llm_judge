@@ -20,6 +20,7 @@ import httpx
 from judging import runner as harness
 from judging.common import SIDES, digest
 from judging.metrics import paired_winner_intervals
+from judging.replay import replay_case
 from judging.rubric.judge import CRITERIA, RubricJudge
 from judging.storage import LocalStore, S3Store
 
@@ -297,6 +298,30 @@ class HarnessTest(unittest.TestCase):
                     self.assertNotEqual(row["primary_scores"]["first"], row["primary_scores"]["swapped"])
                     self.assertEqual(row["scores"], arbitration["scores"])
 
+    def test_first_response_controls_second_request(self):
+        for malformed in (False, True):
+            with self.subTest(malformed=malformed):
+                out = self.directory / ("repair" if malformed else "valid")
+                self.calls.clear()
+
+                def transport(request, malformed=malformed):
+                    if malformed and len(self.calls) == 1:
+                        return chat_response("{")
+                    return response(request)
+
+                self.assertEqual(self.cli("run", "--judge", "rubric", "--limit", 1, "--out", out,
+                                          transport=transport), 4, self.stderr.getvalue())
+                cp = json.loads((out / "attempts/001.json").read_bytes())
+                attempts = cp["attempts"]
+                expected = [("first", "initial"), ("swapped", "initial")]
+                if malformed:
+                    expected.insert(1, ("first", "format_retry"))
+                    self.assertEqual(attempts[1]["retry_reason"], "PARSING_ERROR")
+                    self.assertEqual(attempts[1]["order"], attempts[0]["order"])
+                self.assertEqual([(a["stage"], a["kind"]) for a in attempts], expected)
+                self.assertEqual(attempts[-1]["order"], attempts[0]["order"][::-1])
+                self.assertEqual(cp["result"]["status"], "ok")
+
     def test_swapped_stage_retries_after_rate_limit(self):
         delays = []
 
@@ -413,6 +438,13 @@ class HarnessTest(unittest.TestCase):
         self.assertEqual([a["reasoning_effort"] for a in log["attempts"]],
                          ["low", "none", "none", "low"])
         self.assertIn("Повторов после обрыва — 1", (self.out / "report.md").read_text())
+        sdk = harness.provider(self.directory, False)
+        try:
+            self.assertTrue(replay_case(self.out, 1, sdk.get_tracer("test"))["matches"])
+        finally:
+            sdk.shutdown()
+        spans = map(json.loads, (self.directory / "spans.jsonl").read_bytes().splitlines())
+        self.assertEqual([json.loads(s["input.value"]) for s in spans], payloads)
 
     def test_control_and_shared_repair_slot(self):
         for profile, failures, expected in (
@@ -589,6 +621,33 @@ class HarnessTest(unittest.TestCase):
         with patch.object(harness, "BUDGET", options), patch.object(LocalStore, "write", write):
             self.assertEqual(self.cli("run", "--limit", 1, "--out", self.out), 3)
         self.assertEqual(self.status()["completion"], "incomplete")
+
+    def test_cancel_s3_checkpoint_and_resume(self):
+        client = FakeS3()
+        ctor = S3Store.__init__
+        write = S3Store.write
+        key = "attempts/001.json"
+
+        def cancel_before_commit(store, name, data):
+            if name == key and json.loads(data)["result"] is not None:
+                raise asyncio.CancelledError
+            write(store, name, data)
+
+        def checkpoint():
+            return json.loads(client.data["test", "project/cancel/" + key][0])
+
+        args = ("run", "--limit", 1, "--s3", "s3://test/project/cancel", "--out", self.out)
+        with patch.object(S3Store, "__init__", lambda store, uri: ctor(store, uri, client)):
+            with patch.object(S3Store, "write", cancel_before_commit), self.assertRaises(asyncio.CancelledError):
+                self.cli(*args)
+            saved = checkpoint()
+            self.assertIsNone(saved["result"])
+            self.assertEqual(saved["attempts"][0]["state"], "finished")
+            self.assertEqual(json.loads(client.data["test", "project/cancel/lease.json"][0])["expires"], 0)
+            self.assertEqual(self.cli(*args, "--resume"), 0, self.stderr.getvalue())
+            self.assertEqual(checkpoint()["result"]["status"], "ok")
+            self.assertEqual(checkpoint()["attempts"], saved["attempts"])
+            self.assertEqual(self.calls, [CHAT_PATH])
 
     def test_retry_after_releases_slot_and_resume_uses_unknown_attempt(self):
         client = FakeS3()

@@ -7,14 +7,18 @@ from judging import runner
 from tests import test_archive, test_harness
 
 SCENARIOS = {
-    "Перестановка A/B и ручное ревью": ["luna_full_batch_and_offline_review"],
+    "Выбор второго шага, перестановка A/B и ревью": [
+        "first_response_controls_second_request", "luna_full_batch_and_offline_review",
+    ],
     "Арбитраж по результатам двух оценок": ["diagnostics_and_arbitration"],
     "Конфликт первичных критических флагов": ["primary_conflict_stops_before_arbitration"],
     "Повтор второго шага после HTTP 429": ["swapped_stage_retries_after_rate_limit"],
     "Лимит девяти попыток": ["rubric_stops_at_nine_attempts", "control_and_shared_repair_slot"],
     "Дедлайн и позднее возобновление": ["batch_deadline_covers_final_output", "expired_resume_does_not_send_requests"],
-    "Потеря ответа и восстановление из S3": ["retry_after_releases_slot_and_resume_uses_unknown_attempt",
-                                            "output_limit_repair_survives_resume"],
+    "Отмена записи, потеря ответа и восстановление из S3": [
+        "cancel_s3_checkpoint_and_resume", "retry_after_releases_slot_and_resume_uses_unknown_attempt",
+        "output_limit_repair_survives_resume",
+    ],
 }
 
 

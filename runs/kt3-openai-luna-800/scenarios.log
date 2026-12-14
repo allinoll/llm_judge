@@ -1,10 +1,11 @@
-1. Перестановка A/B и ручное ревью
+1. Выбор второго шага, перестановка A/B и ревью
 2. Арбитраж по результатам двух оценок
 3. Конфликт первичных критических флагов
 4. Повтор второго шага после HTTP 429
 5. Лимит девяти попыток
 6. Дедлайн и позднее возобновление
-7. Потеря ответа и восстановление из S3
+7. Отмена записи, потеря ответа и восстановление из S3
+test_first_response_controls_second_request (tests.test_harness.HarnessTest.test_first_response_controls_second_request) ... ok
 test_luna_full_batch_and_offline_review (tests.test_harness.HarnessTest.test_luna_full_batch_and_offline_review) ... ok
 test_diagnostics_and_arbitration (tests.test_harness.HarnessTest.test_diagnostics_and_arbitration) ... ok
 test_primary_conflict_stops_before_arbitration (tests.test_harness.HarnessTest.test_primary_conflict_stops_before_arbitration) ... ok
@@ -13,6 +14,7 @@ test_rubric_stops_at_nine_attempts (tests.test_harness.HarnessTest.test_rubric_s
 test_control_and_shared_repair_slot (tests.test_harness.HarnessTest.test_control_and_shared_repair_slot) ... ok
 test_batch_deadline_covers_final_output (tests.test_harness.HarnessTest.test_batch_deadline_covers_final_output) ... ok
 test_expired_resume_does_not_send_requests (tests.test_harness.HarnessTest.test_expired_resume_does_not_send_requests) ... ok
+test_cancel_s3_checkpoint_and_resume (tests.test_harness.HarnessTest.test_cancel_s3_checkpoint_and_resume) ... ok
 test_retry_after_releases_slot_and_resume_uses_unknown_attempt (tests.test_harness.HarnessTest.test_retry_after_releases_slot_and_resume_uses_unknown_attempt) ... ok
 test_output_limit_repair_survives_resume (tests.test_harness.HarnessTest.test_output_limit_repair_survives_resume) ... ok
 test_openai_luna_800 (tests.test_archive.ArchiveTest.test_openai_luna_800) ... 
@@ -48,6 +50,6 @@ luna-retry-03, rubric
 ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 3.413s
+Ran 13 tests in 4.772s
 
 OK

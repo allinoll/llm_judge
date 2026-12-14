@@ -8,9 +8,10 @@ from unittest.mock import patch
 import httpx
 import requests
 
-from judging.common import ROOT
+from judging.common import ROOT, config_digest
 from judging.observations import aggregate, distribution, read_run
 from judging.replay import replay_case
+from judging.telemetry import provider
 from tests import test_harness as helpers
 
 ARCHIVE = ROOT / "runs/kt3-openai-luna-800"
@@ -80,7 +81,7 @@ class ObservabilityTest(unittest.TestCase):
         m, _, rows, _ = read_run(self.out)
         a = aggregate(m, rows)
         self.assertEqual(a["summary"]["Reasoning"], 34)
-        self.assertAlmostEqual(a["summary"]["USD"], 2 * (7 + 0.3 + 18.5) / 1e6)
+        self.assertAlmostEqual(a["summary"]["₽"], 82.7937 * 2 * (7 + 0.3 + 18.5) / 1e6)
         self.assertTrue(0 < a["latency"]["TTFT"][0] <= a["latency"]["HTTP"][0] < a["latency"]["E2E"][0])
         self.assertTrue(replay_case(self.out, 1)["matches"])
 
@@ -96,7 +97,7 @@ class ObservabilityTest(unittest.TestCase):
         self.assertEqual(a["counts"], [2])
         self.assertEqual(a["steps"], [1])
         self.assertEqual(a["summary"]["Повторы"], 1)
-        self.assertAlmostEqual(a["summary"]["USD"], 2 * a["summary"]["USD повторы"])
+        self.assertAlmostEqual(a["summary"]["₽"], 2 * a["summary"]["₽ повторы"])
         self.assertEqual(a["summary"]["Формат"], 0.5)
         self.assertEqual(a["rates"]["Повторы"], 0.5)
         spans = self.read()
@@ -150,13 +151,133 @@ class ObservabilityTest(unittest.TestCase):
     def test_archive_sli(self):
         m, _, rows, _ = read_run(ARCHIVE / "rubric")
         a = aggregate(m, rows)
-        self.assertAlmostEqual(a["summary"]["USD"], 0.103164725)
+        self.assertAlmostEqual(a["summary"]["₽"], 0.103164725 * 82.7937)
         self.assertEqual(a["summary"]["Без цены"], 1)
         self.assertEqual(a["checks"]["recall"][0], 36 / 37)
         self.assertEqual(a["checks"]["swap"][0], 98 / 135)
         self.assertAlmostEqual(distribution(a["latency"]["HTTP"])["P95"], 6.135, places=3)
         self.assertIsNone(distribution(a["latency"]["E2E"])["P50"])
         self.assertEqual(distribution([0, 10, None])["P95"], 9.5)
+
+    def test_replay_rejects_changed_metadata(self):
+        self.cli("run", "--limit", 1, "--out", self.out)
+        path = self.out / "manifest.json"
+        original = json.loads(path.read_bytes())
+        for field, value in (("prompt_sha256", "0" * 64), ("gold", {}), ("workers", 99),
+                             ("model", "different-model"), ("sampling", {}), ("version", 99)):
+            with self.subTest(field=field):
+                changed = {**original, field: value}
+                if field == "model":
+                    changed["config_sha256"] = config_digest(changed)
+                path.write_text(json.dumps(changed))
+                with self.assertRaises(ValueError):
+                    replay_case(self.out, 1)
+        path.write_text(json.dumps(original))
+        log = self.out / "attempts/001.json"
+        cp = json.loads(log.read_bytes())
+        cp["attempts"][0]["model"] = "different-model"
+        log.write_text(json.dumps(cp))
+        with self.assertRaisesRegex(ValueError, "Модель"):
+            replay_case(self.out, 1)
+
+    def test_report_rejects_changed_manifest_before_writing(self):
+        self.assertEqual(self.cli("run", "--limit", 1, "--out", self.out), 0)
+        path = self.out / "manifest.json"
+        saved = {p: p.read_bytes() for p in self.out.iterdir() if p.name in (
+            "report.md", "outcome.json", "results.jsonl"
+        )}
+        original = json.loads(path.read_bytes())
+        for field, value in (("gold", {}), ("system_prompt", "changed"), ("workers", 99)):
+            with self.subTest(field=field):
+                path.write_text(json.dumps({**original, field: value}))
+                self.assertEqual(self.cli("report", "--run", self.out), 2)
+                for file, data in saved.items():
+                    self.assertEqual(file.read_bytes(), data)
+
+    def test_report_preserves_incomplete_in_either_source(self):
+        self.assertEqual(self.cli("run", "--limit", 20, "--out", self.out), 0)
+        path = self.out / "attempts/001.json"
+        saved = path.read_bytes()
+        path.write_text(json.dumps({**json.loads(saved), "result": None}))
+        for missing in (True, False):
+            with self.subTest(missing=missing):
+                if not missing:
+                    path.write_bytes(saved)
+                self.assertEqual(self.cli("report", "--run", self.out), 3)
+                outcome = json.loads((self.out / "outcome.json").read_bytes())
+                self.assertEqual((outcome["completion"], outcome["quality"]), ("incomplete", "pending"))
+
+    def test_replay_rejects_attempts_after_success_and_over_budget(self):
+        self.cli("run", "--limit", 1, "--out", self.out)
+        path = self.out / "attempts/001.json"
+        cp = json.loads(path.read_bytes())
+        first = cp["attempts"][0]
+        for n, message in ((2, "Недопустимый переход"), (6, "лимит попыток")):
+            with self.subTest(n=n):
+                cp["attempts"] = [dict(first, number=i) for i in range(1, n + 1)]
+                path.write_text(json.dumps(cp))
+                with self.assertRaisesRegex(ValueError, message):
+                    replay_case(self.out, 1)
+
+    def test_replay_validates_retry_kind_links_and_effort(self):
+        def transport(request):
+            return helpers.chat_response("bad") if len(self.calls) == 1 else helpers.response(request)
+
+        self.assertEqual(self.cli("run", "--limit", 1, "--out", self.out, transport=transport), 0)
+        path = self.out / "attempts/001.json"
+        cp = json.loads(path.read_bytes())
+        self.assertTrue(replay_case(self.out, 1)["matches"])
+        first, retry = cp["attempts"]
+        for change in ({"kind": "network_retry"}, {"retry_of": 2}, {"retry_reason": "NETWORK_ERROR"},
+                       {"reasoning_effort": "none"}, None):
+            with self.subTest(change=change):
+                cp["attempts"] = [first, {**retry, **change}] if change else [first]
+                path.write_text(json.dumps(cp))
+                with self.assertRaises(ValueError):
+                    replay_case(self.out, 1)
+
+    def test_replay_output_retry_uses_recorded_effort(self):
+        sdk = provider(self.directory, False)
+        try:
+            result = replay_case(ROOT / "runs/luna-retry-03/rubric", 8, sdk.get_tracer("test"))
+        finally:
+            sdk.shutdown()
+        self.assertTrue(result["matches"])
+        spans = list(map(json.loads, (self.directory / "spans.jsonl").read_bytes().splitlines()))
+        efforts = [json.loads(s["input.value"])["reasoning_effort"] for s in spans]
+        self.assertEqual(efforts, [a["reasoning_effort"] for a in result["attempts"]])
+        self.assertEqual(efforts[-2:], ["low", "none"])
+
+    def test_diagnostic_thresholds_follow_report(self):
+        folder = ROOT / "runs/kt4/control-1/diagnostics"
+        m, outcome, rows, _ = read_run(folder)
+        self.assertEqual(outcome["quality"], "pass")
+        data = aggregate(m, rows)
+        self.assertEqual(data["summary"]["Coverage"], 0.5)
+        self.assertEqual(data["checks"], {"№151": (1, 1, "min"), "№152": (1, 1, "min")})
+        rows[1]["model_verdicts"]["swapped"]["scores"]["model_a"]["critical_code"] = None
+        self.assertEqual(aggregate(m, rows[1:])["checks"], {"№152": (0, 1, "min")})
+
+    def test_trace_requires_tree_and_recorded_attempts(self):
+        self.cli("run", "--judge", "rubric", "--limit", 1, "--out", self.out)
+        events = self.read()
+        m, _, rows, _ = read_run(self.out)
+        self.assertEqual(aggregate(m, rows)["trace_coverage"], 1)
+        for missing in ("all_children", "result.persist", "openai.request", "parent", "request_id", "rules.load", "attempt.persist"):
+            with self.subTest(missing=missing):
+                damaged = [s.copy() for s in events if s["name"] != missing]
+                if missing == "all_children":
+                    damaged = [s for s in damaged if not s["parent_span_id"]]
+                if missing == "parent":
+                    damaged[0]["parent_span_id"] = "missing"
+                if missing == "request_id":
+                    next(s for s in damaged if s["name"] == "openai.request")["number"] = 42
+                (self.out / "spans.jsonl").write_text("\n".join(map(json.dumps, damaged)))
+                m, _, rows, _ = read_run(self.out)
+                self.assertTrue(rows[0]["trace_problem"])
+                self.assertIsNone(rows[0]["e2e"])
+                self.assertEqual(aggregate(m, rows)["trace_coverage"], 0)
+                self.assertEqual(aggregate(m, rows)["summary"]["Вызовы"], 2)
 
     def test_incomplete_telemetry(self):
         self.cli("run", "--limit", 1, "--out", self.out)
@@ -223,7 +344,7 @@ class ObservabilityTest(unittest.TestCase):
             m, _, rows, _ = read_run(self.out / stage)
             a = aggregate(m, rows)
             self.assertEqual(distribution(a["latency"]["E2E"])["N"], len(attempts))
-            self.assertEqual(a["summary"]["USD"], aggregate(m, read_run(archive)[2])["summary"]["USD"])
+            self.assertEqual(a["summary"]["₽"], aggregate(m, read_run(archive)[2])["summary"]["₽"])
 
     def test_series_protocol(self):
         import contextlib
@@ -272,7 +393,7 @@ class ObservabilityTest(unittest.TestCase):
         a = aggregate(m, rows)
         self.assertEqual(a["errors"], {"NETWORK_ERROR": 1, "MODEL_REFUSAL": 1})
         self.assertEqual(a["summary"]["Без цены"], 2)
-        self.assertIsNone(a["summary"]["USD"])
+        self.assertIsNone(a["summary"]["₽"])
         self.assertEqual(a["latency"]["TTFT"], [None, None])
         self.assertNotIn("private refusal", (self.out / "spans.jsonl").read_text())
         self.assertTrue(replay_case(self.out, 1)["matches"])
